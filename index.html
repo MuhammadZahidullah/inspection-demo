@@ -1,289 +1,364 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inspection certificate demo</title>
-<meta name="claude:search" content="A demo website for an equipment inspection and safety training company. It has company pages, an admin panel to issue inspection and training certificates, certificate PDFs with QR codes, and a page where anyone scans or types a certificate number to check if it is valid. Frosted glass panels float over a deep teal background with soft moving light and safety-yellow accents, in a glassmorphism style.">
+<title>SAFEINSPECT demo</title>
+<meta name="claude:search" content="A demo website for an equipment inspection and HSE services company in Saudi Arabia, in English and Arabic. Customers request an inspection or a quotation without an account, upload a photo and verify certificates by QR code. An admin panel manages requests, issues certificates as PDFs with QR stickers, and sets certificate status. Navy and orange frosted-glass design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#031a1e;--bg2:#06303a;--ink:#eef8f7;--mute:#a9c8c6;--edge:rgb(255 255 255/.16);--y:#ffc61a;--y2:#ff9a1f;--aq:#35e3cb;--ok:#2bd67b;--bad:#ff5d62;--warn:#ffad3b;--r:22px}
+:root{color-scheme:dark;--bg:#061229;--bg2:#0b2250;--ink:#f2f6fc;--mute:#a8b6cf;--soft:#c9d4e6;--edge:rgb(255 255 255/.15);--o:#ff7a1a;--o2:#ff9f43;--sky:#6ea8ff;--ok:#2bd67b;--bad:#ff5d62;--warn:#ffb340;--vio:#b49cff;--r:22px;--fh:"Plus Jakarta Sans",system-ui,sans-serif;--fb:Inter,system-ui,sans-serif}
+:root[lang=ar]{--fh:"IBM Plex Sans Arabic",system-ui,sans-serif;--fb:"IBM Plex Sans Arabic",system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:96px;background:var(--bg)}
-body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#0b4a52 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 60%);background-attachment:fixed;color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;font-feature-settings:"cv11","ss01","ss03";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip;min-height:100vh}
+html{scroll-padding-top:100px;background:var(--bg)}
+body{margin:0;background:radial-gradient(1100px 700px at 85% -10%,#173a7a 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 55%);background-attachment:fixed;color:var(--ink);font:16.5px/1.65 var(--fb);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
+:root[lang=ar] body{font-size:17px;line-height:1.8}
+:root[lang=ar] *{letter-spacing:0!important}
+h1,h2,h3{font-family:var(--fh);margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.035em}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+h3{font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.015em}
+:root[lang=ar] h1{line-height:1.3}:root[lang=ar] h2{line-height:1.35}
+p{margin:0 0 1em;max-width:64ch;text-wrap:pretty}
 b,strong{font-weight:600}
-.num,.stats b,.trust b,td:first-child,.n,.no{font-variant-numeric:tabular-nums}
-h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;margin:0 0 .45em;text-wrap:balance}
-h1{font-size:clamp(40px,5.6vw,66px);font-weight:800;line-height:1.03;letter-spacing:-.035em;color:#fff}
-h2{font-size:clamp(30px,3.8vw,46px);font-weight:800;line-height:1.06;letter-spacing:-.03em}
-h3{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
-p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
-.kicker{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:var(--aq);margin-bottom:14px}
-.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--aq),var(--y))}
 a{color:inherit}
-.band{position:relative;padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{position:relative;padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto;position:relative}
 .scroll{overflow-x:auto}
-.lead{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:#c2dcda;font-weight:400}
-.hl{background:linear-gradient(90deg,#ffd54a,#ff9a1f 35%,#fff0b0 50%,#ff9a1f 65%,#ffd54a);background-size:300% 100%;padding-bottom:.08em;-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.5vw,19px);line-height:1.65;color:var(--soft)}
+.note{font-size:14px;color:var(--mute)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--fb);color:var(--o2);margin-bottom:12px}
+.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--o),var(--sky))}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px 40px;flex-wrap:wrap;margin-bottom:30px}
+.head h2,.head h1{margin:0}.head p{margin:0;max-width:46ch}
+[hidden]{display:none!important}
 
-/* moving light */
+/* sky */
 .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:50%;opacity:.55}
-.o1{width:60vmax;height:60vmax;left:-18vmax;top:-20vmax;background:radial-gradient(circle,rgb(53 227 203/.35),transparent 65%)}
-.o2{width:52vmax;height:52vmax;right:-16vmax;top:18vh;background:radial-gradient(circle,rgb(255 198 26/.28),transparent 65%)}
-.o3{width:46vmax;height:46vmax;left:20vw;bottom:-24vmax;background:radial-gradient(circle,rgb(20 150 170/.4),transparent 65%)}
-.grain{position:absolute;inset:0;background-image:linear-gradient(rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.orb{position:absolute;border-radius:50%;opacity:.6}
+.o1{width:60vmax;height:60vmax;left:-20vmax;top:-22vmax;background:radial-gradient(circle,rgb(110 168 255/.3),transparent 65%)}
+.o2{width:50vmax;height:50vmax;right:-16vmax;top:20vh;background:radial-gradient(circle,rgb(255 122 26/.26),transparent 65%)}
+.o3{width:46vmax;height:46vmax;left:22vw;bottom:-26vmax;background:radial-gradient(circle,rgb(40 90 200/.4),transparent 65%)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 25%,#000 30%,transparent 75%)}
 
-/* glass */
-.glass{background:linear-gradient(140deg,rgb(255 255 255/.13),rgb(255 255 255/.04));border:1px solid var(--edge);border-radius:var(--r);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 24px 60px -20px rgb(0 0 0/.55),inset 0 1px 0 rgb(255 255 255/.22)}
-
-/* controls */
-button,.btn{font:600 16px/1 Inter,sans-serif;letter-spacing:-.005em;min-height:48px;padding:0 22px;border-radius:14px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#1a1300;background:linear-gradient(135deg,var(--y),var(--y2));box-shadow:0 10px 30px -8px rgb(255 170 30/.6),inset 0 1px 0 rgb(255 255 255/.5);transition:transform .2s,box-shadow .2s}
-button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgb(255 170 30/.75),inset 0 1px 0 rgb(255 255 255/.5)}
-button:active,.btn:active{transform:translateY(0)}
-.ghost{color:var(--ink);background:rgb(255 255 255/.08);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgb(255 255 255/.15);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.ghost:hover{background:rgb(255 255 255/.14);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}
-button.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:11px}
-:focus-visible{outline:3px solid var(--aq);outline-offset:3px}
-input,select{font:500 16px Inter,sans-serif;min-height:48px;width:100%;padding:10px 14px;border:1px solid var(--edge);border-radius:13px;background:rgb(0 0 0/.22);color:var(--ink);transition:border-color .2s,box-shadow .2s}
-input::placeholder{color:#7fa3a2}
-input:focus,select:focus{outline:none;border-color:var(--aq);box-shadow:0 0 0 4px rgb(53 227 203/.18)}
-select option{background:#06303a}
+/* glass + controls */
+.glass{background:linear-gradient(140deg,rgb(255 255 255/.12),rgb(255 255 255/.035));border:1px solid var(--edge);border-radius:var(--r);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 24px 60px -20px rgb(0 0 0/.55),inset 0 1px 0 rgb(255 255 255/.2)}
+button,.btn{font:600 16px/1.2 var(--fb);min-height:48px;padding:0 22px;border-radius:14px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--o),#ff5a1f);box-shadow:0 10px 30px -8px rgb(255 110 30/.65),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s,box-shadow .2s,background .2s;text-align:center}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgb(255 110 30/.8),inset 0 1px 0 rgb(255 255 255/.35)}
+.ghost{color:var(--ink);background:rgb(255 255 255/.08);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgb(255 255 255/.14)}
+.ghost:hover{background:rgb(255 255 255/.15);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}
+.wbtn{background:linear-gradient(135deg,#25d366,#128c4a);box-shadow:0 10px 30px -8px rgb(37 211 102/.55)}
+.wbtn:hover{box-shadow:0 16px 36px -8px rgb(37 211 102/.7)}
+button.sm,.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:11px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+input,select,textarea{font:500 16px var(--fb);min-height:48px;width:100%;padding:10px 14px;border:1px solid var(--edge);border-radius:13px;background:rgb(0 0 0/.25);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+textarea{min-height:96px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7f8eaa}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--o2);box-shadow:0 0 0 4px rgb(255 122 26/.18)}
+select option,select optgroup{background:#0b2250}
 input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1)}
 label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
+label .req{color:var(--o2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.msg{font-size:14px;font-weight:600;min-height:1.4em}
 
 /* header */
-header{position:sticky;top:12px;z-index:10;padding:0 max(3vw,12px)}
-header .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 8px 8px 16px;border-radius:20px}
-.logo{display:flex;align-items:center;gap:10px;font:800 17px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
-.logo svg{flex:none}
+header{position:sticky;top:12px;z-index:20;padding:0 max(3vw,12px)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px;padding-inline-start:16px;border-radius:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto}
+.logo b{display:block;font:800 18px "Plus Jakarta Sans",sans-serif;letter-spacing:.02em!important;line-height:1.1}
+.logo small{display:block;font:600 10.5px Inter,sans-serif;letter-spacing:.18em!important;color:var(--o2)}
 nav{display:flex;gap:2px;flex-wrap:wrap;position:relative}
-nav a{position:relative;z-index:1;text-decoration:none;padding:10px 14px;border-radius:13px;font-weight:600;font-size:15px;color:var(--mute);transition:color .25s}
-nav a.on{color:#1a1300}
-nav .pill{position:absolute;z-index:0;top:0;left:0;height:0;border-radius:13px;background:linear-gradient(135deg,var(--y),var(--y2));box-shadow:0 6px 20px -6px rgb(255 170 30/.7);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+nav a{position:relative;z-index:1;text-decoration:none;padding:10px 13px;border-radius:13px;font-weight:600;font-size:15px;color:var(--soft);transition:color .25s}
+nav a.on{color:#fff}
+nav .pill{position:absolute;z-index:0;top:0;left:0;border-radius:13px;background:rgb(255 255 255/.14);box-shadow:inset 0 1px 0 rgb(255 255 255/.2);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1)}
+.hbtns{display:flex;gap:6px}
+.lang{min-width:48px;padding:0 12px;font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
 .demo{max-width:1240px;margin:10px auto 0;padding:0 16px;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-width:860px){nav a[data-hide]{display:none}}
+@media(max-width:600px){nav a{padding:8px 9px;font-size:14px}.logo small{display:none}}
 
 /* hero */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:40px;font-size:14px;font-weight:600;margin-bottom:18px}
-.badge i{width:22px;height:22px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
-.badge i::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
-.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.trust{display:flex;gap:clamp(18px,3vw,36px);flex-wrap:wrap;margin-top:34px}
-.trust b{display:block;font:800 clamp(30px,3vw,38px) "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;line-height:1.1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.slogan{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:40px;font:700 13px Inter,sans-serif;letter-spacing:.16em!important;margin-bottom:18px}
+.slogan i{font-style:normal;color:var(--o2)}
+.w{display:inline-block;vertical-align:top}
+.rot{display:inline-block;vertical-align:top;color:var(--o2)}
+.hl{background:linear-gradient(90deg,#fff,#cfe0ff 40%,#fff 50%,#cfe0ff 60%,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.trust{display:flex;gap:clamp(18px,3vw,36px);flex-wrap:wrap;margin-top:32px}
+.trust b{display:block;font:800 clamp(28px,3vw,36px) var(--fh);line-height:1.1;font-variant-numeric:tabular-nums}
 .trust span{font-size:14px;color:var(--mute)}
-.stage{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center;perspective:1200px}
-.stage svg.crane{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.stage{position:relative;aspect-ratio:1/1;max-width:540px;width:100%;justify-self:center;perspective:1200px}
+.stage svg.crane{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
 .tilt{position:absolute;inset:12% 6% 10% 14%;transform-style:preserve-3d;transition:transform .3s ease-out}
-.ccard{position:absolute;inset:0;padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ccard{position:absolute;inset:0;padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:12px;overflow:hidden;direction:ltr;text-align:left}
 .ccard .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ccard .t{font:700 clamp(16px,2.2vw,21px) "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
-.ccard .n{font-size:13px;color:var(--mute);font-weight:600}
+.ccard .t{font:700 clamp(16px,2.2vw,21px) "Plus Jakarta Sans",sans-serif}
+.ccard .n{font-size:13px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
 .ccard .lines{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
 .ccard .lines span{color:var(--mute)}
 .qrbox{position:relative;margin-top:auto;align-self:flex-end;width:clamp(110px,40%,170px);aspect-ratio:1;background:#fff;border-radius:14px;padding:10px;overflow:hidden}
 .qrbox img,.qrbox canvas{width:100%!important;height:auto!important;display:block}
-.scan{position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(180deg,transparent,rgb(53 227 203/.55) 85%,var(--aq));border-bottom:2px solid var(--aq)}
+.scan{position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(180deg,transparent,rgb(255 122 26/.5) 85%,var(--o));border-bottom:2px solid var(--o)}
 .float{position:absolute;padding:12px 16px;border-radius:16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;transform:translateZ(60px)}
-.f1{right:-8%;top:-9%}.f2{left:-10%;bottom:7%}
+.f1{inset-inline-end:-8%;top:-9%}.f2{inset-inline-start:-10%;bottom:7%}
 .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
-.dot.g{background:var(--ok)}.dot.y{background:var(--y);color:#1a1300}
+.dot.g{background:var(--ok)}.dot.o{background:var(--o)}
 .float small{display:block;font-weight:500;color:var(--mute);font-size:13px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:440px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:430px}}
+@media(max-width:600px){.f1{inset-inline-end:-2%}.f2{inset-inline-start:-2%}}
 
-/* sections */
-.head{display:flex;justify-content:space-between;align-items:end;gap:12px 40px;flex-wrap:wrap;margin-bottom:32px}
-.head p{margin:0;max-width:44ch}
-.head h2,.head h1{margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.g3{grid-template-columns:minmax(0,1fr)}}
-.card{padding:24px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s}
-.card:hover{transform:translateY(-6px);border-color:rgb(255 198 26/.5);background:linear-gradient(140deg,rgb(255 255 255/.17),rgb(255 255 255/.05))}
-.card p{color:var(--mute);margin:0;font-size:15.5px;line-height:1.6}
-.ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(135deg,rgb(255 198 26/.25),rgb(255 154 31/.08));border:1px solid rgb(255 198 26/.35)}
-.ico svg{width:28px;height:28px;stroke:var(--y);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
-.flow::before{display:none;content:"";position:absolute;left:6%;right:6%;top:34px;height:2px;background:linear-gradient(90deg,var(--aq),var(--y),var(--aq));background-size:200% 100%;opacity:.6}
-.flow div{position:relative;padding:22px}
-.flow b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 18px "Plus Jakarta Sans",sans-serif;color:#1a1300;background:linear-gradient(135deg,var(--y),var(--y2));margin-bottom:14px;box-shadow:0 0 0 6px rgb(255 198 26/.15)}
-.flow p{color:var(--mute);font-size:15.5px;line-height:1.6;margin:0}
-@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow::before{display:none}}
-@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
-.chips{display:flex;flex-wrap:wrap;gap:12px}
-.chip{padding:14px 18px;border-radius:16px;display:flex;gap:12px;align-items:center;font-weight:600;transition:transform .25s}
-.chip:hover{transform:translateY(-3px) scale(1.02)}
-.chip em{font-style:normal;font-size:13px;color:var(--mute);font-weight:500}
-.cta{padding:clamp(24px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,rgb(255 198 26/.22),rgb(53 227 203/.12));border-color:rgb(255 198 26/.35)}
-.cta h2{margin:0}
-footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;padding:28px;font-size:15px;color:var(--mute)}
-footer b{color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;letter-spacing:-.01em;display:block;margin-bottom:6px}
-
-/* verify */
-.vpanel{padding:clamp(22px,4vw,44px);max-width:860px;margin:0 auto;text-align:center}
-.vpanel p{margin-inline:auto}
-.vbox{display:flex;gap:10px;flex-wrap:wrap;max-width:620px;margin:20px auto 0}
-.vbox input{flex:1 1 240px;width:auto;min-height:56px;font-size:17px;text-align:center;letter-spacing:.02em}
-.vbox button{min-height:56px}
-.result{margin:28px auto 0;max-width:860px;overflow:hidden;text-align:left}
-.st{display:flex;align-items:center;gap:16px;padding:20px 24px;font:800 24px "Plus Jakarta Sans",sans-serif;letter-spacing:-.025em}
-.st svg{width:48px;height:48px;flex:none}
-.st svg circle{fill:none;stroke-width:3;stroke:currentColor;opacity:.35}
-.st svg path{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:0}
-.st small{display:block;font:500 14.5px Inter,sans-serif;letter-spacing:0;opacity:.85;margin-top:2px}
-.st.valid{background:linear-gradient(120deg,rgb(43 214 123/.35),rgb(43 214 123/.08));color:#b8ffd6}
-.st.expired{background:linear-gradient(120deg,rgb(255 93 98/.35),rgb(255 93 98/.08));color:#ffd0d1}
-.st.fail{background:linear-gradient(120deg,rgb(255 173 59/.35),rgb(255 173 59/.08));color:#ffe3bd}
-.st.none{background:rgb(255 255 255/.07);color:var(--ink)}
-.kv{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px 18px;padding:22px 24px;margin:0}
-.kv dt{color:var(--mute);font-size:14.5px}.kv dd{margin:0;font-weight:600;letter-spacing:-.005em}
-.samples{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-
-/* admin */
-.adm{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:960px){.adm{grid-template-columns:minmax(0,1fr)}}
-form.issue{padding:24px;display:grid;gap:14px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:15px;background:rgb(0 0 0/.25);border:1px solid var(--edge)}
-.seg label{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:42px;cursor:pointer;color:var(--mute);font-size:15px;transition:color .3s}
-.seg input{position:absolute;opacity:0;width:1px;min-height:0}
-.seg label:has(input:checked){color:#1a1300}
-.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:11px;background:linear-gradient(135deg,var(--y),var(--y2));transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
-.seg:has(#k-tr:checked)::before{transform:translateX(100%)}
-.reveal{display:grid;gap:14px;animation:pop .4s ease}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.stats div{padding:16px 18px}
-.stats b{display:block;font:800 36px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;line-height:1.1}
-.stats span{color:var(--mute);font-size:14px}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.listp{padding:18px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--edge);padding:10px}
-td{border-bottom:1px solid rgb(255 255 255/.07);padding:12px 10px;vertical-align:middle}
-tbody tr{transition:background .2s}
-tbody tr:hover{background:rgb(255 255 255/.05)}
-tbody tr.new{animation:flash 1.6s ease}
-.pill2{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
-.pill2::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.pill2.valid{color:var(--ok);background:rgb(43 214 123/.14)}.pill2.expired{color:var(--bad);background:rgb(255 93 98/.14)}.pill2.fail{color:var(--warn);background:rgb(255 173 59/.14)}
-.rowacts{display:flex;gap:6px}
-td:first-child,td:nth-child(4){white-space:nowrap}
-.note{font-size:14px;color:var(--mute)}
-.msg{font-size:14px;font-weight:600;min-height:1.4em}
-.empty{text-align:center;padding:30px 10px;color:var(--mute)}
-
-/* modal */
-.modal{position:fixed;inset:0;background:rgb(2 14 17/.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:flex-start;justify-content:center;padding:28px 12px;overflow:auto;z-index:30}
-.modal.open{display:flex}
-.modal.open .sheet{animation:rise .45s cubic-bezier(.2,.9,.25,1.1)}
-.sheet{width:min(100%,780px);border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -20px rgb(0 0 0/.7)}
-.cert{background:#fff;color:#16191b;padding:clamp(20px,4vw,40px);position:relative;overflow:hidden}
-.cert::before{content:"";position:absolute;inset:0;border:10px solid #06303a;pointer-events:none}
-.cert::after{content:"";position:absolute;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgb(255 198 26/.35),transparent 70%)}
-.cert .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;position:relative;z-index:1}
-.cert h2{font-size:clamp(26px,4vw,36px);margin:16px 0 4px;color:#06303a;background:none;-webkit-text-fill-color:#06303a}
-.cert .no{font:700 15px "Plus Jakarta Sans",sans-serif;background:#06303a;color:var(--y);padding:6px 12px;border-radius:8px}
-.cert .kv{padding:16px 0;grid-template-columns:minmax(0,11em) minmax(0,1fr)}
-.cert .kv dt{color:#5b6366}
-.cert .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-top:1px solid #dfe4e4;padding-top:16px}
-.qr{width:136px;height:136px;padding:6px;border:1px solid #dfe4e4;border-radius:10px;background:#fff}
-.qr img,.qr canvas{width:100%!important;height:auto!important;display:block}
-.sign{font-size:14px;color:#5b6366}
-.sign b{display:block;color:#16191b;font-family:cursive;font-size:21px;font-weight:400}
-.mbar{display:flex;gap:8px;flex-wrap:wrap;padding:16px;background:linear-gradient(140deg,rgb(255 255 255/.14),rgb(255 255 255/.05));border-top:1px solid var(--edge)}
-
-/* text animation */
-.w{display:inline-block;vertical-align:top}
-.rot{vertical-align:top}
-.rot{display:inline-block;color:var(--aq)}
-.marq{overflow:hidden;padding-block:16px;border-block:1px solid var(--edge);background:rgb(255 255 255/.03);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+/* marquee */
+.marq{direction:ltr;overflow:hidden;padding-block:16px;border-block:1px solid var(--edge);background:rgb(255 255 255/.03);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;width:max-content}
-.track span{font:700 clamp(20px,2.4vw,30px) "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px;color:rgb(255 255 255/.88)}
-.track span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--y);box-shadow:0 0 14px var(--y)}
+.track span{font:700 clamp(19px,2.3vw,28px) var(--fh);letter-spacing:-.02em;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px;color:rgb(255 255 255/.88)}
+.track span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--o);box-shadow:0 0 14px var(--o)}
 .track.rev span{color:transparent;-webkit-text-stroke:1px rgb(255 255 255/.4)}
-.track.rev span::after{background:var(--aq);box-shadow:0 0 14px var(--aq)}
-.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
-.why .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
-.why .ico{margin:0}
+.track.rev span::after{background:var(--sky);box-shadow:0 0 14px var(--sky)}
+
+/* picker */
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pick{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;align-items:center;gap:14px;padding:18px;text-align:start;color:var(--ink);text-decoration:none;cursor:pointer;min-height:84px;border-radius:18px;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.tile:hover{transform:translateY(-4px);border-color:rgb(255 122 26/.55)}
+.tile b{display:block;font:700 16.5px var(--fh)}
+.tile small{display:block;color:var(--mute);font-size:13.5px;font-weight:500}
+.tile.photo{border-style:dashed;border-color:rgb(255 159 67/.6);background:linear-gradient(140deg,rgb(255 122 26/.18),rgb(255 122 26/.04))}
+.ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgb(255 122 26/.25),rgb(110 168 255/.1));border:1px solid rgb(255 159 67/.35)}
+.ico svg{width:27px;height:27px;stroke:var(--o2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.card{padding:24px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:rgb(255 122 26/.45)}
+.card p{color:var(--mute);margin:0;font-size:15.5px}
+.card .ico{margin-bottom:16px}
+.card .more{display:inline-flex;margin-top:14px;font-weight:600;color:var(--o2);text-decoration:none;font-size:15px}
 .spot{position:relative;overflow:hidden}
-.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgb(255 198 26/.16),transparent 60%)}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgb(255 122 26/.15),transparent 60%)}
 .spot:hover::after{opacity:1}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.flow div{padding:20px}
+.flow b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 17px var(--fh);color:#fff;background:linear-gradient(135deg,var(--o),#ff5a1f);margin-bottom:12px;box-shadow:0 0 0 6px rgb(255 122 26/.15)}
+.flow p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:980px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+.cta{padding:clamp(24px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,rgb(255 122 26/.25),rgb(110 168 255/.12));border-color:rgb(255 159 67/.35)}
+.cta h2{margin:0}
 .faq{display:grid;gap:12px;max-width:900px}
-.faq details{padding:0;border-radius:18px}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font:700 18px "Plus Jakarta Sans",sans-serif;letter-spacing:-.015em;min-height:44px}
+.faq details{border-radius:18px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font:700 18px var(--fh);min-height:44px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--edge);position:relative;transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s}
 .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);translate:-50% -50%;border-radius:2px}
 .faq summary i::after{rotate:90deg}
-.faq details[open] summary i{transform:rotate(135deg);background:var(--y);border-color:var(--y)}
-.faq details[open] summary i::before,.faq details[open] summary i::after{background:#1a1300}
-.faq .ans{padding:0 22px 20px;color:#c2dcda;max-width:70ch}
+.faq details[open] summary i{transform:rotate(135deg);background:var(--o);border-color:var(--o)}
+.faq .ans{padding:0 22px 20px;color:var(--soft);max-width:70ch}
 .faq .ans p{margin:0}
 .faq details[open] .ans{animation:pop .4s ease}
-@media(prefers-reduced-motion:no-preference){
- .w{animation:wup .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*110ms + .1s)}
- .hl{animation:wup .9s cubic-bezier(.2,.8,.2,1) .54s both,shine 5s linear 1.5s infinite}
- .rot.out{animation:rout .35s ease-in forwards}.rot.in{animation:rin .5s cubic-bezier(.2,.9,.3,1.2) both}
- .track{animation:marq 45s linear infinite}.track.rev{animation-direction:reverse;animation-duration:55s}
- .marq:hover .track{animation-play-state:paused}
- .lead,.acts,.trust{animation:enter .8s cubic-bezier(.2,.8,.2,1) both}.lead{animation-delay:.7s}.acts{animation-delay:.85s}.trust{animation-delay:1s}
-}
-@keyframes wup{from{opacity:0;transform:translateY(.5em) rotate(3deg)}}
-@keyframes shine{to{background-position:-300% 0}}
-@keyframes rout{to{opacity:0;transform:translateY(-.5em)}}
-@keyframes rin{from{opacity:0;transform:translateY(.5em)}}
-@keyframes marq{to{transform:translateX(-50%)}}
-[hidden]{display:none!important}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.vals{display:grid;gap:12px}
+.vals div{padding:18px 20px;display:flex;gap:14px;align-items:center}
+.vals b{font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--o2);min-width:5.6em}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;padding:28px;font-size:15px;color:var(--mute)}
+footer b{color:var(--ink);font-family:var(--fh);display:block;margin-bottom:6px}
+
+/* services page */
+.cat{padding:clamp(20px,3vw,32px);margin-bottom:18px}
+.cat .top{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.cat .top>div:nth-child(2){flex:1 1 300px}
+.cat .top p{color:var(--soft);margin:0}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.sub{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.sub>div{padding:16px;border-radius:16px;background:rgb(0 0 0/.18);border:1px solid rgb(255 255 255/.08)}
+.sub h3{font-size:16px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;padding:5px 11px;border-radius:20px;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.1)}
+.caveat{margin-top:14px;font-size:14px;color:var(--mute);display:flex;gap:8px}
+.caveat::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px Inter;background:rgb(110 168 255/.25);color:#cfe0ff}
+
+/* request */
+.reqgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
+@media(max-width:960px){.reqgrid{grid-template-columns:minmax(0,1fr)}}
+form.rq{padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:15px;background:rgb(0 0 0/.25);border:1px solid var(--edge)}
+.seg label{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;color:var(--soft);font-size:15px;text-align:center;padding:0 6px;transition:color .3s}
+.seg input{position:absolute;opacity:0;width:1px;min-height:0}
+.seg label:has(input:checked){color:#fff}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc(50% - 4px);border-radius:11px;background:linear-gradient(135deg,var(--o),#ff5a1f);transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.seg.b2::before{transform:translateX(100%)}
+:root[dir=rtl] .seg.b2::before{transform:translateX(-100%)}
+.catpick{display:flex;flex-wrap:wrap;gap:8px}
+.catpick button{min-height:42px;font-size:14.5px;padding:0 14px;border-radius:12px}
+.catpick button.on{color:#fff;background:linear-gradient(135deg,var(--o),#ff5a1f);border-color:transparent}
+.drop{display:grid;place-items:center;text-align:center;gap:8px;padding:24px;border:2px dashed rgb(255 159 67/.55);border-radius:18px;background:rgb(255 122 26/.06);cursor:pointer;color:var(--soft);transition:background .2s}
+.drop:hover,.drop.over{background:rgb(255 122 26/.14)}
+.drop input{display:none}
+.drop img{max-width:100%;max-height:220px;border-radius:12px}
+details.opt summary{cursor:pointer;font-weight:600;color:var(--o2);list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
+details.opt summary::-webkit-details-marker{display:none}
+details.opt summary::before{content:"+";width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgb(255 122 26/.2);transition:transform .3s}
+details.opt[open] summary::before{transform:rotate(45deg)}
+details.opt[open]>div{animation:pop .35s ease}
+.opt>div{display:grid;gap:14px;padding-top:6px}
+.side{padding:24px;display:grid;gap:16px}
+.side ol{margin:0;padding-inline-start:20px;color:var(--soft);display:grid;gap:8px}
+.done{padding:clamp(24px,4vw,40px);text-align:center;display:grid;gap:14px;justify-items:center}
+.done .big{font:800 clamp(28px,4vw,40px) "Plus Jakarta Sans",sans-serif;color:var(--o2);font-variant-numeric:tabular-nums}
+.done svg{width:84px;height:84px}
+.done svg circle{fill:none;stroke:var(--ok);stroke-width:3}
+.done svg path{fill:none;stroke:var(--ok);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60}
+
+/* verify */
+.vpanel{padding:clamp(22px,4vw,44px);max-width:860px;margin:0 auto;text-align:center}
+.vpanel p{margin-inline:auto}
+.vpanel .ico{margin:0 auto 18px}
+.vbox{display:flex;gap:10px;flex-wrap:wrap;max-width:620px;margin:20px auto 0}
+.vbox input{flex:1 1 240px;width:auto;min-height:56px;font-size:17px;text-align:center}
+.vbox button{min-height:56px}
+@media(max-width:600px){.vbox button{flex:1 1 100%}}
+.samples{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.result{margin:28px auto 0;max-width:860px;overflow:hidden;text-align:start}
+.st{display:flex;align-items:center;gap:16px;padding:20px 24px;font:800 23px var(--fh)}
+.st svg{width:48px;height:48px;flex:none}
+.st svg circle{fill:none;stroke-width:3;stroke:currentColor;opacity:.35}
+.st svg path{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60}
+.st small{display:block;font:500 14.5px var(--fb);opacity:.85;margin-top:2px}
+.st.valid{background:linear-gradient(120deg,rgb(43 214 123/.35),rgb(43 214 123/.08));color:#b8ffd6}
+.st.expired,.st.revoked{background:linear-gradient(120deg,rgb(255 93 98/.35),rgb(255 93 98/.08));color:#ffd0d1}
+.st.rejected,.st.suspended{background:linear-gradient(120deg,rgb(255 179 64/.35),rgb(255 179 64/.08));color:#ffe3bd}
+.st.superseded{background:linear-gradient(120deg,rgb(180 156 255/.35),rgb(180 156 255/.08));color:#e4dbff}
+.st.none{background:rgb(255 255 255/.07);color:var(--ink)}
+.kv{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px 18px;padding:22px 24px;margin:0}
+.kv dt{color:var(--mute);font-size:14.5px}.kv dd{margin:0;font-weight:600}
+.vref{padding:0 24px 20px;font-size:13.5px;color:var(--mute)}
+
+/* login */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}}
+.roles .card ul{margin:12px 0 18px;padding-inline-start:18px;color:var(--soft);font-size:15px;display:grid;gap:4px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgb(110 168 255/.18);color:#cfe0ff;margin-bottom:10px}
+.tag.live{background:rgb(43 214 123/.18);color:#b8ffd6}
+
+/* admin */
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:15px;background:rgb(0 0 0/.25);border:1px solid var(--edge);margin-bottom:18px}
+.tabs button{min-height:42px;background:transparent;box-shadow:none;color:var(--soft);border-radius:11px}
+.tabs button.on{background:linear-gradient(135deg,var(--o),#ff5a1f);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stats div{padding:16px 18px}
+.stats b{display:block;font:800 34px "Plus Jakarta Sans",sans-serif;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-size:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.adm{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1000px){.adm{grid-template-columns:minmax(0,1fr)}}
+form.issue{padding:24px;display:grid;gap:14px}
+.listp{padding:18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--edge);padding:10px}
+td{border-bottom:1px solid rgb(255 255 255/.07);padding:12px 10px;vertical-align:middle}
+tbody tr{transition:background .2s}tbody tr:hover{background:rgb(255 255 255/.05)}
+tbody tr.new{animation:flash 1.6s ease}
+td.no{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--mute);font-size:13px}
+td select{min-height:40px;font-size:14px;padding:6px 10px;width:auto;max-width:200px}
+.thumb{width:48px;height:48px;border-radius:10px;object-fit:cover;display:block;border:1px solid var(--edge)}
+.pill2{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.pill2::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill2.valid{color:var(--ok);background:rgb(43 214 123/.14)}.pill2.expired,.pill2.revoked{color:var(--bad);background:rgb(255 93 98/.14)}.pill2.rejected,.pill2.suspended{color:var(--warn);background:rgb(255 179 64/.14)}.pill2.superseded{color:var(--vio);background:rgb(180 156 255/.14)}
+.rowacts{display:flex;gap:6px;flex-wrap:wrap}
+.empty{text-align:center;padding:30px 10px;color:var(--mute)}
+
+/* whatsapp */
+.wa{position:fixed;inset-inline-end:20px;bottom:20px;z-index:25;display:grid;justify-items:end;gap:10px}
+.wa .fab{width:60px;height:60px;border-radius:50%;padding:0;background:linear-gradient(135deg,#25d366,#128c4a);box-shadow:0 12px 30px -6px rgb(37 211 102/.6)}
+.wa .fab svg{width:32px;height:32px}
+.wa .pop{width:min(300px,calc(100vw - 40px));padding:18px;display:grid;gap:8px;animation:rise .35s cubic-bezier(.2,.9,.25,1.1)}
+.wa .pop b{font-family:var(--fh);font-size:17px}
+.wa .pop a{justify-content:flex-start}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgb(3 9 22/.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:flex-start;justify-content:center;padding:28px 12px;overflow:auto;z-index:40}
+.modal.open{display:flex}
+.modal.open .sheet{animation:rise .45s cubic-bezier(.2,.9,.25,1.1)}
+.sheet{width:min(100%,780px);border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -20px rgb(0 0 0/.7)}
+.cert{background:#fff;color:#14203a;padding:clamp(20px,4vw,40px);position:relative;overflow:hidden;direction:ltr;text-align:left;font-family:Inter,sans-serif}
+.cert::before{content:"";position:absolute;inset:0;border:10px solid #0b2250;pointer-events:none}
+.cert::after{content:"";position:absolute;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgb(255 122 26/.35),transparent 70%)}
+.cert .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;position:relative;z-index:1}
+.cert h2{font:800 clamp(24px,4vw,34px) "Plus Jakarta Sans",sans-serif;margin:16px 0 4px;color:#0b2250;letter-spacing:-.02em}
+.cert .no{font:700 15px "Plus Jakarta Sans",sans-serif;background:#0b2250;color:var(--o2);padding:6px 12px;border-radius:8px}
+.cert .kv{padding:16px 0;grid-template-columns:minmax(0,11em) minmax(0,1fr)}
+.cert .kv dt{color:#5b6680}
+.cert .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-top:1px solid #dfe4ee;padding-top:16px}
+.qr{width:136px;height:136px;padding:6px;border:1px solid #dfe4ee;border-radius:10px;background:#fff}
+.qr img,.qr canvas{width:100%!important;height:auto!important;display:block}
+.sign{font-size:14px;color:#5b6680}
+.sign b{display:block;color:#14203a;font-family:cursive;font-size:21px;font-weight:400}
+.mbar{display:flex;gap:8px;flex-wrap:wrap;padding:16px;background:linear-gradient(140deg,rgb(255 255 255/.14),rgb(255 255 255/.05));border-top:1px solid var(--edge)}
+
+/* motion */
 .enter{animation:enter .6s cubic-bezier(.2,.8,.2,1) both}
 .enter .stagger>*{animation:enter .6s cubic-bezier(.2,.8,.2,1) both}
-.enter .stagger>*:nth-child(2){animation-delay:.06s}.enter .stagger>*:nth-child(3){animation-delay:.12s}.enter .stagger>*:nth-child(4){animation-delay:.18s}.enter .stagger>*:nth-child(5){animation-delay:.24s}.enter .stagger>*:nth-child(6){animation-delay:.3s}.enter .stagger>*:nth-child(n+7){animation-delay:.36s}
-
+.enter .stagger>*:nth-child(2){animation-delay:.06s}.enter .stagger>*:nth-child(3){animation-delay:.12s}.enter .stagger>*:nth-child(4){animation-delay:.18s}.enter .stagger>*:nth-child(5){animation-delay:.24s}.enter .stagger>*:nth-child(n+6){animation-delay:.3s}
 @media(prefers-reduced-motion:no-preference){
  .o1{animation:drift1 22s ease-in-out infinite alternate}.o2{animation:drift2 26s ease-in-out infinite alternate}.o3{animation:drift1 30s ease-in-out infinite alternate-reverse}
  .scan{animation:scan 2.6s cubic-bezier(.6,0,.4,1) infinite}
  .f1{animation:bob 5s ease-in-out infinite}.f2{animation:bob 6s ease-in-out -2s infinite}
- .flow::before{animation:flowline 6s linear infinite}
- .st svg path{animation:draw .8s .15s ease-out both}
- .hook{animation:sway 4s ease-in-out infinite alternate;transform-origin:430px 70px}
+ .st svg path,.done svg path{animation:draw .8s .15s ease-out both}
+ .hook{animation:sway 4s ease-in-out infinite alternate;transform-origin:438px 78px}
+ .w{animation:wup .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*110ms + .1s)}
+ .hl{animation:wup .9s cubic-bezier(.2,.8,.2,1) .32s both,shine 6s linear 1.5s infinite}
+ .rot.out{animation:rout .35s ease-in forwards}.rot.in{animation:rin .5s cubic-bezier(.2,.9,.3,1.2) both}
+ .track{animation:marq 45s linear infinite}.track.rev{animation-direction:reverse;animation-duration:55s}
+ .marq:hover .track{animation-play-state:paused}
+ .hero .lead,.hero .acts,.hero .trust{animation:enter .8s cubic-bezier(.2,.8,.2,1) both}.hero .lead{animation-delay:.6s}.hero .acts{animation-delay:.75s}.hero .trust{animation-delay:.9s}
+ .wa .fab{animation:ring 5s ease-in-out 3s infinite}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @keyframes drift1{to{transform:translate(12vw,10vh) scale(1.1)}}
 @keyframes drift2{to{transform:translate(-10vw,-8vh) scale(.92)}}
 @keyframes scan{0%{top:-30%}60%,100%{top:100%}}
 @keyframes bob{50%{translate:0 -12px}}
-@keyframes flowline{to{background-position:-200% 0}}
 @keyframes draw{from{stroke-dashoffset:60}}
 @keyframes sway{to{transform:rotate(3deg)}}
 @keyframes enter{from{opacity:0;transform:translateY(18px)}}
 @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}}
-@keyframes flash{0%{background:rgb(255 198 26/.28)}}
+@keyframes flash{0%{background:rgb(255 122 26/.28)}}
+@keyframes wup{from{opacity:0;transform:translateY(.5em) rotate(3deg)}}
+@keyframes shine{to{background-position:-300% 0}}
+@keyframes rout{to{opacity:0;transform:translateY(-.5em)}}
+@keyframes rin{from{opacity:0;transform:translateY(.5em)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes ring{0%,90%,100%{transform:none}92%{transform:rotate(-12deg)}94%{transform:rotate(12deg)}96%{transform:rotate(-8deg)}98%{transform:rotate(6deg)}}
 
-@media(max-width:520px){nav a[href="#faq"],nav a[href="#services"]{display:none}}
-@media(max-width:600px){nav a{padding:8px 9px;font-size:14px}.vbox button{flex:1 1 100%}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--edge)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.kv{grid-template-columns:minmax(0,1fr)}.kv dd{margin-bottom:6px}.f1{right:-2%}.f2{left:-2%}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--edge)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.kv{grid-template-columns:minmax(0,1fr)}.kv dd{margin-bottom:6px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<div class="sky" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid-bg"></div></div>
 
 <header>
  <div class="bar glass">
-  <a class="logo" href="#home">
-   <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc61a"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient></defs><path d="M17 2 31 9v8c0 8-6 13-14 15C9 30 3 25 3 17V9z" fill="url(#lg)"/><path d="m10 17 5 5 9-10" stroke="#1a1300" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <span>Al&#8209;Noor Inspection</span>
+  <a class="logo" href="#home" aria-label="SAFEINSPECT home">
+   <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9f43"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs><path d="M19 2 34 8v9c0 9-6.5 15-15 19C10.5 32 4 26 4 17V8z" fill="url(#lg)"/><circle cx="17.5" cy="17.5" r="6.5" fill="none" stroke="#fff" stroke-width="3"/><path d="m22.5 22.5 5 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+   <span><b>SAFEINSPECT</b><small>INSPECT • VERIFY • PROTECT</small></span>
   </a>
   <nav id="nav"><span class="pill" id="pill"></span>
-   <a href="#home">Home</a><a href="#services">Services</a><a href="#training">Training</a><a href="#faq">FAQ</a><a href="#verify">Verify</a><a href="#admin">Admin</a>
+   <a href="#home" data-t="nHome">Home</a><a href="#services" data-t="nServices" data-hide>Services</a><a href="#about" data-t="nAbout" data-hide>About</a><a href="#verify" data-t="nVerify">Verify</a><a href="#login" data-t="nLogin">Client login</a>
   </nav>
+  <div class="hbtns"><button class="ghost sm lang" id="lang" aria-label="Switch language">العربية</button></div>
  </div>
 </header>
-<div class="demo">Demo website. The company name, people and certificates are sample data.</div>
+<div class="demo" data-t="demo">Demo website. People, companies and certificates shown are sample data.</div>
 
 <main>
 <!-- HOME -->
@@ -291,85 +366,141 @@ td:first-child,td:nth-child(4){white-space:nowrap}
  <div class="band hero">
   <div class="wrap">
    <div class="stagger">
-    <div class="badge glass"><i></i>Certificates you can check in seconds</div>
-    <h1 class="words" aria-label="Certified inspection for cranes, forklifts, manlifts and lifting gear, verified by QR"><span aria-hidden="true"><span class="w" style="--i:0">Certified</span> <span class="w" style="--i:1">inspection</span> <span class="w" style="--i:2">for</span><br><span class="w" style="--i:3"><span class="rot" id="rot">mobile cranes,</span></span><br><span class="w hl" style="--i:4">verified by QR</span></span></h1>
-    <p class="lead">Third-party inspection of cranes, forklifts, manlifts and lifting gear across Saudi Arabia, plus operator and safety courses. Every certificate carries a QR code that anyone can scan.</p>
-    <div class="acts"><a class="btn" href="#verify">Verify a certificate</a><a class="btn ghost" href="#contact">Request inspection</a></div>
+    <div class="slogan glass" dir="ltr">INSPECT <i>•</i> VERIFY <i>•</i> PROTECT</div>
+    <h1 id="h1"></h1>
+    <p class="lead" data-t="heroLead"></p>
+    <div class="acts">
+     <a class="btn" href="#request" data-t="aBook">Book an inspection</a>
+     <a class="btn ghost" href="#quote" data-t="aQuote">Get a free quotation</a>
+     <a class="btn ghost" href="#verify" data-t="aVerify">Verify certificate</a>
+    </div>
     <div class="trust" id="trust"></div>
    </div>
    <div class="stage" id="stage">
     <svg class="crane" viewBox="0 0 560 560" aria-hidden="true">
-     <g fill="none" stroke="rgb(53 227 203 / .35)" stroke-width="2">
-      <path d="M90 470 L430 70 M108 482 L446 84"/>
-      <path d="M120 434l18 14M170 375l18 14M220 316l18 14M270 257l18 14M320 198l18 14M370 139l18 14"/>
-      <path d="M40 500h480"/>
-     </g>
-     <g class="hook" stroke="rgb(255 198 26 / .7)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M438 78v70"/><path d="M438 150v14a10 10 0 1 1-10 10"/></g>
+     <g fill="none" stroke="rgb(110 168 255 / .4)" stroke-width="2"><path d="M90 470 L430 70 M108 482 L446 84"/><path d="M120 434l18 14M170 375l18 14M220 316l18 14M270 257l18 14M320 198l18 14M370 139l18 14"/><path d="M40 500h480"/></g>
+     <g class="hook" stroke="rgb(255 122 26 / .75)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M438 78v70"/><path d="M438 150v14a10 10 0 1 1-10 10"/></g>
     </svg>
     <div class="tilt" id="tilt">
      <div class="ccard glass">
       <div class="row"><span class="t">Certificate of inspection</span></div>
-      <div class="row"><span class="n">ANI-EQ-2612-0001</span><span class="pill2 valid">Valid</span></div>
-      <div class="lines"><span>Equipment</span><b>Mobile crane, 100 ton</b><span>Client</span><b>Gulf Lifting Contracting</b><span>Next due</span><b>1 Dec 2027</b></div>
+      <div class="row"><span class="n">SI-EQ-2612-0001</span><span class="pill2 valid">Valid</span></div>
+      <div class="lines"><span>Equipment</span><b>Mobile crane, 100 t</b><span>Make</span><b>Liebherr LTM 1100</b><span>Next due</span><b>1 Dec 2027</b></div>
       <div class="qrbox"><div id="heroqr"></div><div class="scan"></div></div>
      </div>
-     <div class="float glass f1"><span class="dot g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Valid certificate<small>Scanned just now</small></span></div>
-     <div class="float glass f2"><span class="dot y"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1300" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/></svg></span><span>QR on every tag<small>Equipment and ID cards</small></span></div>
+     <div class="float glass f1"><span class="dot g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><span data-t="fl1">Certificate valid</span><small data-t="fl1s">Scanned just now</small></span></div>
+     <div class="float glass f2"><span class="dot o"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span><span data-t="fl2">Request in 60 seconds</span><small data-t="fl2s">No account needed</small></span></div>
     </div>
    </div>
   </div>
  </div>
 
- <div class="marq" aria-label="Load testing, wire rope inspection, LMI check, MPI, DPI, ultrasonic thickness, rigger training, banksman training, crane operator training, forklift training, QR verification">
-  <div class="track" data-m="Load testing|Wire rope inspection|LMI check|Magnetic particle (MPI)|Dye penetrant (DPI)|Ultrasonic thickness|Proof load test" aria-hidden="true"></div>
-  <div class="track rev" data-m="Rigger training|Banksman training|Crane operator|Forklift operator|Scaffolding inspector|First aid|QR verification" aria-hidden="true" style="margin-top:10px"></div>
+ <div class="marq" aria-hidden="true">
+  <div class="track" id="m1"></div>
+  <div class="track rev" id="m2" style="margin-top:10px"></div>
  </div>
 
- <div class="band" id="services">
+ <div class="band">
   <div class="wrap">
-   <div class="head"><div><div class="kicker">What we inspect</div><h2>Inspection services</h2></div><p class="lead">On-site inspection by certified inspectors, to the standard each item needs.</p></div>
-   <div class="grid g3 stagger" id="svc"></div>
+   <div class="head"><div><div class="kicker" data-t="kQuick"></div><h2 data-t="needH"></h2></div><p class="lead" data-t="needP"></p></div>
+   <div class="pick stagger" id="pick"></div>
   </div>
  </div>
 
  <div class="band">
   <div class="wrap">
-   <div class="head"><div><div class="kicker">How it works</div><h2>From inspection to a QR anyone can trust</h2></div></div>
-   <div class="flow">
-    <div class="glass"><b>1</b><h3>Inspection on site</h3><p>The inspector checks the equipment and records the results.</p></div>
-    <div class="glass"><b>2</b><h3>Certificate issued</h3><p>The office enters it in the admin panel and a PDF with a unique number is made.</p></div>
-    <div class="glass"><b>3</b><h3>QR tag fixed</h3><p>A QR sticker goes on the equipment and on the certificate.</p></div>
-    <div class="glass"><b>4</b><h3>Anyone can verify</h3><p>The client or a site safety officer scans it and sees valid or expired.</p></div>
+   <div class="head"><div><div class="kicker" data-t="kServices"></div><h2 data-t="svcH"></h2></div><a class="btn ghost" href="#services" data-t="allSvc"></a></div>
+   <div class="grid stagger" id="svcCards"></div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap">
+   <div class="head"><div><div class="kicker" data-t="kHow"></div><h2 data-t="howH"></h2></div></div>
+   <div class="flow" id="flow"></div>
+  </div>
+ </div>
+
+ <div class="band" id="about">
+  <div class="wrap about">
+   <div>
+    <div class="kicker" data-t="kAbout"></div>
+    <h2 data-t="aboutH"></h2>
+    <p class="lead" data-t="aboutP1"></p>
+    <p class="lead" data-t="aboutP2"></p>
    </div>
-  </div>
- </div>
-
- <div class="band">
-  <div class="wrap">
-   <div class="head"><div><div class="kicker">Why choose us</div><h2>Built for sites where safety can't wait</h2></div><p class="lead">From a single shackle to a full crane fleet, every item gets a clear result and a record you can prove.</p></div>
-   <div class="why stagger" id="why"></div>
-  </div>
- </div>
-
- <div class="band" id="training">
-  <div class="wrap">
-   <div class="head"><div><div class="kicker">Courses</div><h2>Safety and operator training</h2></div><p class="lead">Courses in English, Arabic and Urdu, with a QR certificate for every trainee.</p></div>
-   <div class="chips stagger" id="crs"></div>
+   <div class="vals stagger">
+    <div class="glass"><b>INSPECT</b><span data-t="v1"></span></div>
+    <div class="glass"><b>VERIFY</b><span data-t="v2"></span></div>
+    <div class="glass"><b>PROTECT</b><span data-t="v3"></span></div>
+   </div>
   </div>
  </div>
 
  <div class="band" id="faq">
   <div class="wrap">
-   <div class="head"><div><div class="kicker">Questions</div><h2>Frequently asked questions</h2></div></div>
+   <div class="head"><div><div class="kicker" data-t="kFaq"></div><h2 data-t="faqH"></h2></div></div>
    <div class="faq" id="faqs"></div>
   </div>
  </div>
 
  <div class="band">
+  <div class="wrap"><div class="cta glass"><h2 data-t="ctaH"></h2><a class="btn" href="#request" data-t="aBook"></a></div></div>
+ </div>
+</section>
+
+<!-- SERVICES -->
+<section id="v-services" hidden>
+ <div class="band">
   <div class="wrap">
-   <div class="cta glass">
-    <h2>Got a certificate from us? Check it in 10 seconds.</h2>
-    <a class="btn" href="#verify">Verify certificate</a>
+   <div class="head"><div><div class="kicker" data-t="kServices"></div><h1 data-t="svcPageH"></h1></div><p class="lead" data-t="svcPageP"></p></div>
+   <div id="cats"></div>
+  </div>
+ </div>
+</section>
+
+<!-- REQUEST -->
+<section id="v-request" hidden>
+ <div class="band">
+  <div class="wrap">
+   <div class="head"><div><div class="kicker" id="rqKick"></div><h1 id="rqH"></h1></div><p class="lead" data-t="rqP"></p></div>
+   <div class="reqgrid">
+    <div>
+     <form class="rq glass" id="rf" novalidate>
+      <div class="seg" id="rseg" role="radiogroup" aria-label="Request method">
+       <label><input type="radio" name="how" id="how-cat" value="cat" checked><span data-t="opt1"></span></label>
+       <label><input type="radio" name="how" id="how-photo" value="photo"><span data-t="opt2"></span></label>
+      </div>
+      <div id="catBox"><div class="catpick" id="catpick"></div></div>
+      <label class="drop" id="drop"><input type="file" id="photo" accept="image/*"><span id="dropTxt"></span></label>
+      <div class="two">
+       <label><span><span data-t="fCompany"></span> <span class="req">*</span></span><input id="rCompany" autocomplete="organization"></label>
+       <label><span><span data-t="fName"></span> <span class="req">*</span></span><input id="rName" autocomplete="name"></label>
+      </div>
+      <div class="two">
+       <label><span><span data-t="fWa"></span> <span class="req">*</span></span><input id="rWa" type="tel" inputmode="tel" placeholder="+966 5x xxx xxxx" autocomplete="tel" dir="ltr"></label>
+       <label><span><span data-t="fLoc"></span> <span class="req">*</span></span><input id="rLoc" data-tp="fLocP"></label>
+      </div>
+      <details class="opt"><summary data-t="moreD"></summary>
+       <div>
+        <div class="two">
+         <label><span data-t="fType"></span><input id="rType" data-tp="fTypeP"></label>
+         <label><span data-t="fQty"></span><input id="rQty" type="number" min="1" inputmode="numeric" placeholder="1"></label>
+        </div>
+        <label><span data-t="fDate"></span><input id="rDate" type="date"></label>
+        <label><span data-t="fNotes"></span><textarea id="rNotes"></textarea></label>
+       </div>
+      </details>
+      <button type="submit" id="rSubmit"></button>
+      <div class="msg" id="rmsg" role="status"></div>
+     </form>
+     <div class="done glass" id="rDone" hidden></div>
+    </div>
+    <aside class="side glass">
+     <h3 data-t="nextH"></h3>
+     <ol id="nextList"></ol>
+     <p class="note" style="margin:0" data-t="privacy"></p>
+    </aside>
    </div>
   </div>
  </div>
@@ -380,12 +511,12 @@ td:first-child,td:nth-child(4){white-space:nowrap}
  <div class="band">
   <div class="wrap">
    <div class="vpanel glass">
-    <div class="ico" style="margin:0 auto 18px"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></svg></div>
-    <h1>Verify a certificate</h1>
-    <p class="lead">Scan the QR code on the tag or certificate, or type the certificate number.</p>
+    <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></svg></div>
+    <h1 data-t="vH"></h1>
+    <p class="lead" data-t="vP"></p>
     <form class="vbox" id="vform">
-     <input id="vq" placeholder="e.g. ANI-EQ-2612-0001" aria-label="Certificate number" autocomplete="off">
-     <button type="submit">Check now</button>
+     <input id="vq" placeholder="SI-EQ-2612-0001" aria-label="Certificate number" autocomplete="off" dir="ltr">
+     <button type="submit" data-t="vBtn"></button>
     </form>
     <div class="samples" id="samples"></div>
    </div>
@@ -394,60 +525,66 @@ td:first-child,td:nth-child(4){white-space:nowrap}
  </div>
 </section>
 
+<!-- LOGIN -->
+<section id="v-login" hidden>
+ <div class="band">
+  <div class="wrap">
+   <div class="head"><div><div class="kicker" data-t="kPortal"></div><h1 data-t="loginH"></h1></div><p class="lead" data-t="loginP"></p></div>
+   <div class="roles stagger" id="roles"></div>
+  </div>
+ </div>
+</section>
+
 <!-- ADMIN -->
 <section id="v-admin" hidden>
  <div class="band">
   <div class="wrap">
-   <div class="head"><div><div class="kicker">Office only</div><h1 style="margin:0">Admin panel</h1></div><p class="note" id="mode"></p></div>
-   <div class="adm">
-    <form class="issue glass" id="f">
-     <h3>Issue a new certificate</h3>
-     <div class="seg" role="radiogroup" aria-label="Certificate type">
-      <label><input type="radio" name="kind" id="k-eq" value="EQ" checked><span>Equipment</span></label>
-      <label><input type="radio" name="kind" id="k-tr" value="TR"><span>Training</span></label>
-     </div>
-     <label>Client / company<input id="client" required placeholder="Company name"></label>
-     <div class="reveal" data-k="EQ">
-      <label>Equipment<select id="equip"></select></label>
-      <div class="two">
-       <label>Serial no.<input id="serial" placeholder="e.g. FL-88213"></label>
-       <label>Capacity (SWL)<input id="swl" placeholder="e.g. 5 ton"></label>
-      </div>
-     </div>
-     <div class="reveal" data-k="TR" hidden>
-      <label>Trainee name<input id="trainee" placeholder="Full name"></label>
-      <div class="two">
-       <label>Iqama / ID no.<input id="idno" placeholder="ID number"></label>
-       <label>Course<select id="course"></select></label>
-      </div>
-     </div>
-     <div class="two">
-      <label>Issue date<input type="date" id="issued" required></label>
-      <label>Valid for<select id="valid"><option value="6">6 months</option><option value="12" selected>1 year</option><option value="24">2 years</option><option value="36">3 years</option></select></label>
-     </div>
-     <div class="two">
-      <label>Inspector / trainer<input id="by" required placeholder="Name"></label>
-      <label>Result<select id="result"><option>Passed</option><option>Failed</option></select></label>
-     </div>
-     <label>Location<input id="loc" placeholder="e.g. Jubail, KSA"></label>
-     <button type="submit">Issue certificate</button>
-     <div class="msg" id="fmsg" role="status"></div>
-    </form>
+   <div class="head"><div><div class="kicker" data-t="kAdmin"></div><h1 data-t="adminH"></h1></div><p class="note" id="mode"></p></div>
+   <div class="stats" id="stats"></div>
+   <div class="tabs" role="tablist"><button id="tReq" class="on" role="tab" data-t="tabReq"></button><button id="tCert" role="tab" data-t="tabCert"></button></div>
 
-    <div>
-     <div class="stats" id="stats"></div>
+   <div id="pReq" class="listp glass">
+    <div class="tools">
+     <input id="rsearch" data-tp="searchP" style="flex:1 1 220px;width:auto" aria-label="Search requests">
+     <select id="rfilt" style="width:auto" aria-label="Filter by status"></select>
+    </div>
+    <div class="scroll"><table class="stack" id="rtbl"><thead><tr><th data-t="thReq"></th><th data-t="thCust"></th><th data-t="thNeed"></th><th data-t="thPhoto"></th><th data-t="thStatus"></th><th></th></tr></thead><tbody id="rrows"></tbody></table></div>
+    <p class="empty" id="rempty" hidden data-t="rEmpty"></p>
+   </div>
+
+   <div id="pCert" hidden>
+    <div class="adm">
+     <form class="issue glass" id="f">
+      <h3 data-t="issueH"></h3>
+      <label><span data-t="fClient"></span><input id="client" required></label>
+      <label><span data-t="fEquip"></span><select id="equip"></select></label>
+      <div class="two">
+       <label><span data-t="fMake"></span><input id="make" placeholder="e.g. Toyota 8FD50" dir="ltr"></label>
+       <label><span data-t="fSerial"></span><input id="serial" dir="ltr"></label>
+      </div>
+      <div class="two">
+       <label><span data-t="fEqid"></span><input id="eqid" dir="ltr"></label>
+       <label><span data-t="fSwl"></span><input id="swl" placeholder="e.g. 5 t" dir="ltr"></label>
+      </div>
+      <div class="two">
+       <label><span data-t="fIssued"></span><input type="date" id="issued" required></label>
+       <label><span data-t="fValid"></span><select id="valid"></select></label>
+      </div>
+      <div class="two">
+       <label><span data-t="fBy"></span><input id="by" required></label>
+       <label><span data-t="fResult"></span><select id="result"></select></label>
+      </div>
+      <label><span data-t="fSite"></span><input id="loc"></label>
+      <button type="submit" data-t="issueBtn"></button>
+      <div class="msg" id="fmsg" role="status"></div>
+     </form>
      <div class="listp glass">
       <div class="tools">
-       <input id="search" placeholder="Search number, client, serial, name" style="flex:1 1 220px;width:auto" aria-label="Search certificates">
-       <select id="filt" style="width:auto" aria-label="Filter by status"><option value="">All</option><option value="valid">Valid</option><option value="expired">Expired</option><option value="fail">Failed</option></select>
+       <input id="search" data-tp="searchC" style="flex:1 1 220px;width:auto" aria-label="Search certificates">
+       <select id="filt" style="width:auto" aria-label="Filter by status"></select>
       </div>
-      <div class="scroll">
-       <table class="stack" id="tbl">
-        <thead><tr><th>Certificate</th><th>Client</th><th>Item / trainee</th><th>Expires</th><th>Status</th><th></th></tr></thead>
-        <tbody id="rows"></tbody>
-       </table>
-      </div>
-      <p class="empty" id="empty" hidden>No certificates yet. Issue the first one with the form.</p>
+      <div class="scroll"><table class="stack" id="tbl"><thead><tr><th data-t="thCert"></th><th data-t="thClient"></th><th data-t="thItem"></th><th data-t="thExp"></th><th data-t="thStatus"></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="empty" id="empty" hidden data-t="cEmpty"></p>
      </div>
     </div>
    </div>
@@ -458,20 +595,29 @@ td:first-child,td:nth-child(4){white-space:nowrap}
 
 <footer class="band" id="contact">
  <div class="wrap glass">
-  <div><b>Al-Noor Inspection (sample)</b>Third-party inspection, NDT and safety training.<br>Dammam · Jubail · Riyadh</div>
-  <div><b>Contact</b>Phone and WhatsApp: +966 55 555 0123<br>Email: info@example.com</div>
-  <div><b>Hours</b>Sunday to Thursday, 8:00 to 18:00<br>Emergency inspections on call</div>
+  <div><b>SAFEINSPECT</b><span data-t="ft1"></span><br>INSPECT • VERIFY • PROTECT</div>
+  <div><b data-t="ftContact"></b><span data-t="ftPhone"></span><br><span data-t="ftEmail"></span></div>
+  <div><b data-t="ftQuick"></b><a href="#request" data-t="aBook"></a><br><a href="#quote" data-t="aQuote"></a><br><a href="#verify" data-t="aVerify"></a></div>
  </div>
 </footer>
+
+<div class="wa" id="wa">
+ <div class="pop glass" id="waPop" hidden>
+  <b data-t="waH"></b>
+  <span class="note" data-t="waP"></span>
+  <div id="waLinks" style="display:grid;gap:8px"></div>
+ </div>
+ <button class="fab" id="waBtn" aria-label="WhatsApp" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5A11.5 11.5 0 0 0 6.1 21.8L4.6 27.4l5.8-1.5A11.5 11.5 0 1 0 16 4.5z" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/><path d="M12.2 10.2c.4-.4 1.1-.4 1.4.1l1.3 2.2c.2.4.1.9-.2 1.2l-.8.7c.8 1.7 2.1 3 3.8 3.8l.7-.8c.3-.3.8-.4 1.2-.2l2.2 1.3c.5.3.5 1 .1 1.4l-1 1c-.8.8-2 1-3 .6-3.4-1.3-6-3.9-7.3-7.3-.4-1-.2-2.2.6-3z" fill="#fff"/></svg></button>
+</div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Certificate">
  <div class="sheet">
   <div class="cert" id="cert"></div>
   <div class="mbar">
-   <button id="pdf">Download PDF</button>
-   <button class="ghost" id="png">QR sticker</button>
-   <button class="ghost" id="copy">Copy verify link</button>
-   <button class="ghost" id="close" style="margin-left:auto">Close</button>
+   <button id="pdf" data-t="mPdf"></button>
+   <button class="ghost" id="png" data-t="mPng"></button>
+   <button class="ghost" id="copy" data-t="mCopy"></button>
+   <button class="ghost" id="close" style="margin-inline-start:auto" data-t="mClose"></button>
    <span class="msg" id="mmsg" style="width:100%"></span>
   </div>
  </div>
@@ -481,308 +627,528 @@ td:first-child,td:nth-child(4){white-space:nowrap}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 {
-const BASE = location.origin + location.pathname;
-const CO = "Al-Noor Inspection";
+/* ======== settings: fill in real details here ======== */
+const WHATSAPP = "";   /* company WhatsApp: digits only with country code, e.g. 9665XXXXXXXX */
+const BASE = location.hostname.endsWith("github.io") ? location.origin + location.pathname : "https://claude.ai/artifact/HC4SX7p7mjQeeVKzYjbvEZ";
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad = n => String(n).padStart(2, "0");
 const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const today = () => ymd(new Date());
-const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const parse = s => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, m - 1, d); };
 const addMonths = (s, m) => { const d = parse(s); d.setMonth(d.getMonth() + m); d.setDate(d.getDate() - 1); return ymd(d); };
-const nice = s => s ? parse(s).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) : "";
-const status = c => c.result === "Failed" ? "fail" : (c.expires >= today() ? "valid" : "expired");
-const LBL = {valid: "Valid", expired: "Expired", fail: "Failed inspection"};
-const link = no => BASE + "#c-" + no;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = {get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }};
 
-const I = {
- crane: '<path d="M4 21h16M7 21V8l12-5v4M7 8h12M17 7v6M15 13h4v3h-4z"/>',
- fork: '<path d="M3 18V8h7l3 5v5M3 18h10M16 4v14h5M13 13h3"/><circle cx="6" cy="19" r="2"/><circle cx="11" cy="19" r="2"/>',
- lift: '<path d="M5 4h14v4H5zM8 8l8 6M16 8l-8 6M6 14h12v4H6z"/><circle cx="8" cy="20" r="1.5"/><circle cx="16" cy="20" r="1.5"/>',
- hook: '<path d="M12 2v7M9 9h6v3H9zM12 12v3a4 4 0 1 1-4 4"/>',
- bridge: '<path d="M2 5h20M4 5v15M20 5v15M10 5v4h4V5M12 9v5M10 14h4v3h-4z"/>',
- gauge: '<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M8 5l-1-2M16 5l1-2"/>'
+/* ======== language ======== */
+let L = store.get("si-lang") === "ar" ? "ar" : "en";
+const T = {
+ en: {
+  nHome:"Home", nServices:"Services", nAbout:"About", nVerify:"Verify", nLogin:"Client login",
+  demo:"Demo website. People, companies and certificates shown are sample data.",
+  heroL1:"Certified inspection for", heroL3:"you can verify",
+  rot:["mobile cranes,","forklifts,","scaffolding,","lifting gear,","pressure vessels,","fire equipment,"],
+  heroLead:"Professional inspection of cranes, lifting gear, tools, scaffolding and more, plus HSE consultancy and training across Saudi Arabia. Request an inspection in under a minute, with no account needed.",
+  aBook:"Book an inspection", aQuote:"Get a free quotation", aVerify:"Verify certificate",
+  fl1:"Certificate valid", fl1s:"Scanned just now", fl2:"Request in 60 seconds", fl2s:"No account needed",
+  tr1:"Certificates on record", tr2:"Valid right now", tr3:"Online verification",
+  kQuick:"Quick request", needH:"What do you need inspected?", needP:"Pick a category or just send a photo. Our team handles the technical details and contacts you on WhatsApp.",
+  photoT:"Upload a photo", photoS:"Not sure what it is? Send a picture.",
+  kServices:"Our services", svcH:"One partner for inspection and HSE", allSvc:"See all services", learn:"View details",
+  kHow:"How it works", howH:"From request to verified certificate",
+  flow:[["Send a request","Pick a category or upload a photo. It takes under a minute."],["Get a quotation","We contact you on WhatsApp and send a clear quotation with VAT."],["Inspection on site","A qualified inspector inspects the equipment at your site."],["Review and approval","An authorized reviewer checks the report before anything is issued."],["Certificate with QR","Download the report and certificate. Anyone can verify the QR."]],
+  kAbout:"About us", aboutH:"Safety you can check, not just trust",
+  aboutP1:"SAFEINSPECT provides equipment inspection and HSE services for construction, industrial and oil and gas sites in Saudi Arabia.",
+  aboutP2:"Every inspection is recorded, reviewed by an authorized person and linked to a QR code, so clients, contractors and site safety teams can confirm a certificate in seconds.",
+  v1:"Qualified inspectors check equipment against the approved inspection scheme.", v2:"Each certificate has a unique number and QR code that anyone can check online.", v3:"Clear findings and reminders keep people and sites safe.",
+  kFaq:"Questions", faqH:"Frequently asked questions",
+  faq:[["Do I need an account to request an inspection?","No. Enter your company name, your name, WhatsApp number and location, and submit. An account is only needed later if you want to track equipment and download reports online."],["How do I check if a certificate is real?","Scan the QR code on the tag or certificate, or type the certificate number on the Verify page. You will see if it is valid, expired, suspended, revoked or replaced by a newer certificate."],["How long is a certificate valid?","Validity depends on the type of equipment, the applicable requirements and the approved inspection scheme. The expiry date is printed on each certificate and shown when you verify it."],["What happens if my equipment fails?","You receive a report with the findings and recommended corrective actions. Once the defects are fixed, you can request a reinspection."],["Do you issue NEBOSH, IOSH or OSHA certificates?","These courses are delivered through authorized providers and approved learning partners. Their certificates are issued by the awarding body, not by SAFEINSPECT."]],
+  ctaH:"Need an inspection this week?",
+  svcPageH:"Services", svcPageP:"Choose a service and request an inspection or a free quotation in one tap.", reqThis:"Request inspection", quoteThis:"Get quotation", reqSvc:"Request this service",
+  kReq:"Inspection request", kQuo:"Free quotation", rqH:"Book an inspection", qtH:"Get a free quotation", rqP:"Only four fields are required. Our team will contact you on WhatsApp.",
+  opt1:"Select equipment category", opt2:"Upload equipment photo",
+  dropB:"Tap to take or choose a photo", dropS:"JPG or PNG. We will identify the equipment for you.", dropChange:"Tap to change photo",
+  fCompany:"Company name", fName:"Your name", fWa:"WhatsApp number", fLoc:"Inspection location", fLocP:"City and site, e.g. Jubail",
+  moreD:"Add more details (optional)", fType:"Equipment type", fTypeP:"e.g. 50 t mobile crane", fQty:"Quantity", fDate:"Preferred inspection date", fNotes:"Additional comments",
+  submit:"Submit inspection request", submitQ:"Request free quotation", saving:"Sending…",
+  needFields:"Please fill in company name, your name, WhatsApp number and location.", needWa:"Please enter a valid WhatsApp number.", needAdmin:"Please fill in the client and inspector.",
+  doneH:"Request received", doneP:"Thank you. Our team will contact you on WhatsApp shortly. Keep this number for reference:", doneWa:"Send on WhatsApp now", doneNew:"Submit another request", doneHome:"Back to home",
+  nextH:"What happens next", next:["You get a request number straight away.","Our team reviews it and contacts you on WhatsApp.","You receive a quotation with VAT.","We schedule the inspection at your site.","You download the report and QR certificate."],
+  privacy:"Your details are used only to handle this request.",
+  vH:"Verify a certificate", vP:"Scan the QR code on the equipment tag or certificate, or type the certificate number.", vBtn:"Check now", vTry:"Try:",
+  vNone:"Not found", vNoneS:"No certificate with this number", vNoneP:"Check the number, or contact us. A certificate that is not listed here was not issued by SAFEINSPECT.",
+  vRef:"Verification reference", vAt:"checked on",
+  kPortal:"Portals", loginH:"Client login", loginP:"Three secure dashboards, each for a different role. In this demo the admin panel is ready to try.",
+  roles:[["Customer","Track your equipment and certificates.",["Registered equipment and QR codes","Request and track inspections","Download reports and certificates","Expiry and due-date alerts"],"Phase 2"],["Inspector","Do inspections from your phone.",["Assigned jobs only","Checklists and photos","Defects and recommendations","Digital signature"],"Phase 2"],["Administrator","Run the whole business.",["Requests and quotations","Assign inspectors","Approve and issue certificates","Users, content and reports"],"Try the demo"]],
+  phase:"Coming in phase 2", openAdmin:"Open admin dashboard",
+  kAdmin:"Administrator", adminH:"Admin dashboard", tabReq:"Requests", tabCert:"Certificates",
+  sReq:"Requests", sNew:"New requests", sValid:"Valid certificates", sExp:"Expired or rejected",
+  searchP:"Search company, name, location", searchC:"Search number, client, serial", all:"All statuses",
+  thReq:"Request", thCust:"Customer", thNeed:"Need", thPhoto:"Photo", thStatus:"Status", thCert:"Certificate", thClient:"Client", thItem:"Equipment", thExp:"Expires",
+  rEmpty:"No requests yet. They appear here as soon as a customer submits the form.", cEmpty:"No certificates yet.",
+  waCust:"WhatsApp", issueFor:"Issue certificate", del:"Delete", sure:"Sure?", open:"Open", quoteTag:"Quotation", inspTag:"Inspection", qty:"Qty", active:"Active",
+  issueH:"Issue a certificate", fClient:"Client company", fEquip:"Equipment", fMake:"Make / model", fSerial:"Serial no.", fEqid:"Equipment ID", fSwl:"Capacity (SWL)", fIssued:"Inspection date", fValid:"Valid for", fBy:"Inspector", fResult:"Result", fSite:"Site location", issueBtn:"Issue certificate",
+  months:{6:"6 months",12:"1 year",24:"2 years"}, results:{Passed:"Passed",Conditional:"Conditional",Failed:"Failed"},
+  issued:"Issued", notSaved:"Not saved: only the owner and editors can do this.",
+  modeLive:"Live: saved online, so a QR scan on any phone shows it.", modeLocal:"Demo: data you add is saved in this browser only.", modeWait:"Connecting…",
+  mPdf:"Download PDF", mPng:"QR sticker", mCopy:"Copy verify link", mClose:"Close", copied:"Link copied.", saved:"Saved", cancelled:"Download was cancelled.",
+  waH:"Chat with SAFEINSPECT", waP:"Choose a topic and we will reply on WhatsApp.", waT:["Request an inspection","Ask for a quotation","Follow up a booking","Customer support"], waMissing:"The company WhatsApp number will be added here. For now, use the request form.",
+  ft1:"Equipment inspection and HSE services, Saudi Arabia.", ftContact:"Contact", ftPhone:"Phone and WhatsApp: to be added", ftEmail:"Email: to be added", ftQuick:"Quick links",
+  st:{valid:"Valid",expired:"Expired",rejected:"Rejected",suspended:"Suspended",revoked:"Revoked",superseded:"Superseded"},
+  stS:{valid:"Next inspection due",expired:"Expired on",rejected:"Equipment failed inspection. Do not use.",suspended:"This certificate is suspended. Contact SAFEINSPECT.",revoked:"This certificate has been withdrawn.",superseded:"A newer certificate replaces this one."},
+  kv:{no:"Certificate no.",client:"Client",item:"Equipment",make:"Make / model",serial:"Serial no.",eqid:"Equipment ID",swl:"Capacity (SWL)",by:"Inspector",result:"Result",loc:"Site",issued:"Inspection date",expires:"Valid until"}
+ },
+ ar: {
+  nHome:"الرئيسية", nServices:"الخدمات", nAbout:"من نحن", nVerify:"التحقق", nLogin:"دخول العملاء",
+  demo:"موقع تجريبي. الأشخاص والشركات والشهادات المعروضة بيانات نموذجية.",
+  heroL1:"فحص معتمد لـ", heroL3:"يمكنك التحقق منه",
+  rot:["الرافعات المتحركة،","الرافعات الشوكية،","السقالات،","معدات الرفع،","أوعية الضغط،","معدات الحريق،"],
+  heroLead:"فحص احترافي للرافعات ومعدات الرفع والأدوات والسقالات وغيرها، مع استشارات وتدريب في الصحة والسلامة والبيئة في جميع أنحاء المملكة العربية السعودية. اطلب الفحص في أقل من دقيقة، دون الحاجة إلى حساب.",
+  aBook:"احجز فحصًا", aQuote:"احصل على عرض سعر مجاني", aVerify:"تحقق من شهادة",
+  fl1:"الشهادة صالحة", fl1s:"تم المسح الآن", fl2:"طلب خلال 60 ثانية", fl2s:"دون حساب",
+  tr1:"شهادة مسجلة", tr2:"صالحة الآن", tr3:"تحقق عبر الإنترنت",
+  kQuick:"طلب سريع", needH:"ما الذي تحتاج إلى فحصه؟", needP:"اختر الفئة أو أرسل صورة فقط. فريقنا يتولى التفاصيل الفنية ويتواصل معك عبر واتساب.",
+  photoT:"ارفع صورة", photoS:"لست متأكدًا من نوع المعدة؟ أرسل صورتها.",
+  kServices:"خدماتنا", svcH:"شريك واحد للفحص والسلامة", allSvc:"عرض جميع الخدمات", learn:"عرض التفاصيل",
+  kHow:"كيف نعمل", howH:"من الطلب إلى شهادة موثقة",
+  flow:[["أرسل طلبك","اختر الفئة أو ارفع صورة، في أقل من دقيقة."],["استلم عرض السعر","نتواصل معك عبر واتساب ونرسل عرض سعر واضحًا شاملًا الضريبة."],["الفحص في الموقع","يقوم مفتش مؤهل بفحص المعدات في موقعك."],["المراجعة والاعتماد","يراجع شخص معتمد التقرير قبل إصدار أي شيء."],["شهادة برمز QR","نزّل التقرير والشهادة، ويمكن لأي شخص التحقق من الرمز."]],
+  kAbout:"من نحن", aboutH:"سلامة يمكنك التحقق منها، لا مجرد الثقة بها",
+  aboutP1:"تقدم SAFEINSPECT خدمات فحص المعدات والصحة والسلامة والبيئة لمواقع البناء والصناعة والنفط والغاز في المملكة العربية السعودية.",
+  aboutP2:"يُسجَّل كل فحص ويراجعه شخص معتمد ويُربط برمز QR، ليتمكن العملاء والمقاولون وفرق السلامة من تأكيد الشهادة خلال ثوانٍ.",
+  v1:"يفحص مفتشون مؤهلون المعدات وفق نظام الفحص المعتمد.", v2:"لكل شهادة رقم فريد ورمز QR يمكن لأي شخص التحقق منه عبر الإنترنت.", v3:"نتائج واضحة وتذكيرات تحمي الأشخاص والمواقع.",
+  kFaq:"أسئلة", faqH:"الأسئلة الشائعة",
+  faq:[["هل أحتاج إلى حساب لطلب فحص؟","لا. أدخل اسم الشركة واسمك ورقم واتساب والموقع، ثم أرسل الطلب. تحتاج إلى حساب لاحقًا فقط إذا أردت متابعة معداتك وتنزيل التقارير عبر الإنترنت."],["كيف أتحقق من أن الشهادة حقيقية؟","امسح رمز QR الموجود على الملصق أو الشهادة، أو اكتب رقم الشهادة في صفحة التحقق. سترى إن كانت صالحة أو منتهية أو موقوفة أو ملغاة أو مستبدلة بشهادة أحدث."],["ما مدة صلاحية الشهادة؟","تعتمد الصلاحية على نوع المعدة والمتطلبات المعمول بها ونظام الفحص المعتمد. تاريخ الانتهاء مطبوع على كل شهادة ويظهر عند التحقق منها."],["ماذا يحدث إذا لم تجتز المعدة الفحص؟","تستلم تقريرًا بالملاحظات والإجراءات التصحيحية الموصى بها. بعد إصلاح العيوب يمكنك طلب إعادة الفحص."],["هل تصدرون شهادات NEBOSH أو IOSH أو OSHA؟","تُقدَّم هذه الدورات عبر جهات معتمدة وشركاء تعليم معتمدين، وتصدر شهاداتها من الجهة المانحة وليس من SAFEINSPECT."]],
+  ctaH:"تحتاج إلى فحص هذا الأسبوع؟",
+  svcPageH:"الخدمات", svcPageP:"اختر الخدمة واطلب فحصًا أو عرض سعر مجانيًا بنقرة واحدة.", reqThis:"اطلب فحصًا", quoteThis:"اطلب عرض سعر", reqSvc:"اطلب هذه الخدمة",
+  kReq:"طلب فحص", kQuo:"عرض سعر مجاني", rqH:"احجز فحصًا", qtH:"احصل على عرض سعر مجاني", rqP:"أربعة حقول فقط مطلوبة. سيتواصل معك فريقنا عبر واتساب.",
+  opt1:"اختر فئة المعدة", opt2:"ارفع صورة المعدة",
+  dropB:"اضغط لالتقاط صورة أو اختيارها", dropS:"صيغة JPG أو PNG. سنتعرف على المعدة نيابةً عنك.", dropChange:"اضغط لتغيير الصورة",
+  fCompany:"اسم الشركة", fName:"اسمك", fWa:"رقم واتساب", fLoc:"موقع الفحص", fLocP:"المدينة والموقع، مثل الجبيل",
+  moreD:"أضف تفاصيل أكثر (اختياري)", fType:"نوع المعدة", fTypeP:"مثل رافعة متحركة 50 طن", fQty:"الكمية", fDate:"التاريخ المفضل للفحص", fNotes:"ملاحظات إضافية",
+  submit:"إرسال طلب الفحص", submitQ:"طلب عرض سعر مجاني", saving:"جارٍ الإرسال…",
+  needFields:"يرجى إدخال اسم الشركة واسمك ورقم واتساب والموقع.", needWa:"يرجى إدخال رقم واتساب صحيح.", needAdmin:"يرجى إدخال العميل والمفتش.",
+  doneH:"تم استلام طلبك", doneP:"شكرًا لك. سيتواصل معك فريقنا عبر واتساب قريبًا. احتفظ بهذا الرقم للمرجعية:", doneWa:"أرسل عبر واتساب الآن", doneNew:"إرسال طلب آخر", doneHome:"العودة إلى الرئيسية",
+  nextH:"ماذا يحدث بعد ذلك", next:["تحصل على رقم الطلب فورًا.","يراجع فريقنا الطلب ويتواصل معك عبر واتساب.","تستلم عرض سعر شاملًا الضريبة.","نحدد موعد الفحص في موقعك.","تنزّل التقرير والشهادة برمز QR."],
+  privacy:"تُستخدم بياناتك فقط لمعالجة هذا الطلب.",
+  vH:"تحقق من شهادة", vP:"امسح رمز QR الموجود على ملصق المعدة أو الشهادة، أو اكتب رقم الشهادة.", vBtn:"تحقق الآن", vTry:"جرّب:",
+  vNone:"غير موجودة", vNoneS:"لا توجد شهادة بهذا الرقم", vNoneP:"تحقق من الرقم أو تواصل معنا. أي شهادة غير مدرجة هنا لم تصدر من SAFEINSPECT.",
+  vRef:"مرجع التحقق", vAt:"تم التحقق في",
+  kPortal:"البوابات", loginH:"دخول العملاء", loginP:"ثلاث لوحات تحكم آمنة، لكل دور لوحته. في هذا العرض التجريبي لوحة المدير جاهزة للتجربة.",
+  roles:[["العميل","تابع معداتك وشهاداتك.",["المعدات المسجلة ورموز QR","طلب الفحوصات ومتابعتها","تنزيل التقارير والشهادات","تنبيهات الانتهاء والمواعيد"],"المرحلة الثانية"],["المفتش","نفّذ الفحوصات من هاتفك.",["المهام المسندة إليك فقط","قوائم الفحص والصور","العيوب والتوصيات","التوقيع الرقمي"],"المرحلة الثانية"],["المدير","أدِر العمل بالكامل.",["الطلبات وعروض الأسعار","تعيين المفتشين","اعتماد الشهادات وإصدارها","المستخدمون والمحتوى والتقارير"],"جرّب العرض"]],
+  phase:"قريبًا في المرحلة الثانية", openAdmin:"افتح لوحة المدير",
+  kAdmin:"المدير", adminH:"لوحة تحكم المدير", tabReq:"الطلبات", tabCert:"الشهادات",
+  sReq:"الطلبات", sNew:"طلبات جديدة", sValid:"شهادات صالحة", sExp:"منتهية أو مرفوضة",
+  searchP:"ابحث بالشركة أو الاسم أو الموقع", searchC:"ابحث بالرقم أو العميل أو الرقم التسلسلي", all:"كل الحالات",
+  thReq:"الطلب", thCust:"العميل", thNeed:"المطلوب", thPhoto:"الصورة", thStatus:"الحالة", thCert:"الشهادة", thClient:"العميل", thItem:"المعدة", thExp:"تنتهي في",
+  rEmpty:"لا توجد طلبات بعد. ستظهر هنا فور إرسال العميل للنموذج.", cEmpty:"لا توجد شهادات بعد.",
+  waCust:"واتساب", issueFor:"إصدار شهادة", del:"حذف", sure:"متأكد؟", open:"فتح", quoteTag:"عرض سعر", inspTag:"فحص", qty:"الكمية", active:"نشطة",
+  issueH:"إصدار شهادة", fClient:"الشركة العميلة", fEquip:"المعدة", fMake:"الصنع / الطراز", fSerial:"الرقم التسلسلي", fEqid:"رقم تعريف المعدة", fSwl:"الحمولة الآمنة (SWL)", fIssued:"تاريخ الفحص", fValid:"مدة الصلاحية", fBy:"المفتش", fResult:"النتيجة", fSite:"موقع العمل", issueBtn:"إصدار الشهادة",
+  months:{6:"6 أشهر",12:"سنة واحدة",24:"سنتان"}, results:{Passed:"ناجح",Conditional:"مشروط",Failed:"راسب"},
+  issued:"تم إصدار", notSaved:"لم يتم الحفظ: هذا الإجراء متاح للمالك والمحررين فقط.",
+  modeLive:"مباشر: البيانات محفوظة عبر الإنترنت، فيظهر مسح الرمز على أي هاتف.", modeLocal:"تجريبي: البيانات التي تضيفها محفوظة في هذا المتصفح فقط.", modeWait:"جارٍ الاتصال…",
+  mPdf:"تنزيل PDF", mPng:"ملصق QR", mCopy:"نسخ رابط التحقق", mClose:"إغلاق", copied:"تم نسخ الرابط.", saved:"تم حفظ", cancelled:"تم إلغاء التنزيل.",
+  waH:"تواصل مع SAFEINSPECT", waP:"اختر الموضوع وسنرد عليك عبر واتساب.", waT:["طلب فحص","طلب عرض سعر","متابعة حجز","دعم العملاء"], waMissing:"سيُضاف رقم واتساب الشركة هنا. استخدم نموذج الطلب حاليًا.",
+  ft1:"خدمات فحص المعدات والصحة والسلامة والبيئة، المملكة العربية السعودية.", ftContact:"تواصل معنا", ftPhone:"الهاتف وواتساب: سيُضاف لاحقًا", ftEmail:"البريد الإلكتروني: سيُضاف لاحقًا", ftQuick:"روابط سريعة",
+  st:{valid:"صالحة",expired:"منتهية",rejected:"مرفوضة",suspended:"موقوفة",revoked:"ملغاة",superseded:"مستبدلة"},
+  stS:{valid:"موعد الفحص القادم",expired:"انتهت في",rejected:"لم تجتز المعدة الفحص. لا تستخدمها.",suspended:"هذه الشهادة موقوفة. تواصل مع SAFEINSPECT.",revoked:"تم سحب هذه الشهادة.",superseded:"توجد شهادة أحدث تحل محل هذه الشهادة."},
+  kv:{no:"رقم الشهادة",client:"العميل",item:"المعدة",make:"الصنع / الطراز",serial:"الرقم التسلسلي",eqid:"رقم تعريف المعدة",swl:"الحمولة الآمنة",by:"المفتش",result:"النتيجة",loc:"الموقع",issued:"تاريخ الفحص",expires:"صالحة حتى"}
+ }
 };
-const SERVICES = [
- ["crane", "Mobile and crawler cranes", "Load test, boom and wire rope check, LMI test."],
- ["fork", "Forklifts and telehandlers", "Mast, chains, forks, brakes and safety devices."],
- ["lift", "Manlifts and MEWPs", "Platform, controls, emergency lowering and tilt alarm."],
- ["hook", "Lifting gear", "Slings, shackles, hooks, chain blocks and spreader bars."],
- ["bridge", "Overhead cranes and hoists", "Structure, travel, limit switches and proof load test."],
- ["gauge", "Pressure vessels and NDT", "Visual, MPI, DPI and ultrasonic thickness tests."]
-];
-const COURSES = ["Rigger level 1", "Rigger level 2", "Crane operator", "Forklift operator", "Manlift operator", "Scaffolding inspector", "Banksman / signalman", "Fire watch", "First aid"];
-const EQUIP = ["Mobile crane", "Crawler crane", "Forklift", "Telehandler", "Manlift / MEWP", "Overhead crane", "Chain block", "Wire rope sling", "Shackle set", "Spreader bar", "Pressure vessel"];
+const t = k => T[L][k] ?? T.en[k] ?? k;
+const nice = s => s ? parse(s).toLocaleDateString(L === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", {day: "numeric", month: "short", year: "numeric"}) : "";
+const niceEn = s => s ? parse(s).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) : "";
 
-$("svc").innerHTML = SERVICES.map(([i, t, d]) => `<div class="card glass"><div class="ico"><svg viewBox="0 0 24 24">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join("");
-$("crs").innerHTML = COURSES.map(t => `<div class="chip glass"><span class="dot y" style="width:28px;height:28px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>${t}</span></div>`).join("");
-$("equip").innerHTML = EQUIP.map(e => `<option>${e}</option>`).join("");
-$("course").innerHTML = COURSES.map(e => `<option>${e}</option>`).join("");
-$("issued").value = today();
-
-/* ---------- data ---------- */
-let certs = [], db = null, ready = false, lastNew = null;
-const LS = "ani-certs";
-const SAMPLE = [
- {no:"ANI-EQ-2612-0001",kind:"EQ",client:"Gulf Lifting Contracting",item:"Mobile crane",serial:"LTM-1100-4471",swl:"100 ton",issued:"2026-12-02",expires:"2027-12-01",by:"Imran Khan",result:"Passed",loc:"Jubail, KSA"},
- {no:"ANI-TR-2612-0002",kind:"TR",client:"Eastern Star Scaffolding",item:"Rigger level 2",trainee:"Abdul Rehman",idno:"2xxxxxxxx1",issued:"2026-12-10",expires:"2029-12-09",by:"Farhan Ali",result:"Passed",loc:"Dammam, KSA"},
- {no:"ANI-EQ-2512-0003",kind:"EQ",client:"Al Khobar Steel Works",item:"Forklift",serial:"FD50-77821",swl:"5 ton",issued:"2025-12-01",expires:"2026-11-30",by:"Imran Khan",result:"Passed",loc:"Al Khobar, KSA"}
+/* ======== services data (English|Arabic) ======== */
+const I = {
+ crane:'<path d="M4 21h16M7 21V8l12-5v4M7 8h12M17 7v6M15 13h4v3h-4z"/>',
+ hook:'<path d="M12 2v7M9 9h6v3H9zM12 12v3a4 4 0 1 1-4 4"/>',
+ tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+ scaf:'<path d="M5 3v18M19 3v18M5 7h14M5 12h14M5 17h14M5 7l14 5M5 12l14 5"/>',
+ gauge:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M8 5l-1-2M16 5l1-2"/>',
+ shield:'<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+ cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+ fire:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2 2.5 2 4 1-1 1.5-3 1-7z"/>',
+ people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'
+};
+const EQ = [
+ {id:"heavy",icon:"crane",n:"Heavy equipment|المعدات الثقيلة",d:"Cranes, earthmoving machines and aerial work platforms.|الرافعات ومعدات الحفر ومنصات العمل المرتفعة.",
+  items:"Mobile cranes|الرافعات المتحركة;Tower cranes|الرافعات البرجية;Forklifts|الرافعات الشوكية;Telehandlers|الرافعات التلسكوبية;Excavators|الحفارات;Wheel loaders|اللوادر;Backhoes|الباكهو;Bulldozers|البلدوزرات;Skid steers|اللوادر الانزلاقية;Road rollers|الهراسات;MEWPs|منصات العمل المتنقلة;Scissor lifts|الرافعات المقصية;Boom lifts|رافعات السلة"},
+ {id:"lifting",icon:"hook",n:"Lifting equipment and accessories|معدات وملحقات الرفع",d:"Slings, shackles, hoists, beams and all lifting accessories.|الأحزمة والشكلات والروافع والعوارض وجميع ملحقات الرفع.",
+  items:"Wire ropes|الحبال السلكية;Webbing slings|أحزمة الرفع القماشية;Chain slings|سلاسل الرفع;Shackles|الشكلات;Hooks|الخطافات;Chain blocks|البكرات السلسلية;Lever hoists|روافع الذراع;Spreader beams|عوارض التوزيع;Lifting beams|عوارض الرفع;Other lifting accessories|ملحقات رفع أخرى"},
+ {id:"tools",icon:"tool",n:"Tools and machinery|الأدوات والآلات",d:"Power tools, welding sets, generators and compressors.|الأدوات الكهربائية وماكينات اللحام والمولدات والضواغط.",
+  items:"Grinders|الجلاخات;Drilling machines|آلات الحفر;Welding machines|ماكينات اللحام;Cutting machines|آلات القطع;Portable electrical tools|الأدوات الكهربائية المحمولة;Generators|المولدات;Air compressors|ضواغط الهواء;Extension cables|كابلات التمديد"},
+ {id:"scaffold",icon:"scaf",n:"Scaffolding and access|السقالات ومعدات الوصول",d:"Scaffolds, platforms, ladders and temporary access.|السقالات والمنصات والسلالم وأنظمة الوصول المؤقتة.",
+  items:"Mobile scaffolding|السقالات المتحركة;Fixed scaffolding|السقالات الثابتة;Working platforms|منصات العمل;Ladders|السلالم;Access towers|أبراج الوصول;Temporary access systems|أنظمة الوصول المؤقتة"},
+ {id:"other",icon:"gauge",n:"Pressure and fall protection|الضغط والحماية من السقوط",d:"Pressure vessels, air receivers, harnesses and transport equipment.|أوعية الضغط وخزانات الهواء وأحزمة الأمان ومعدات النقل.",
+  items:"Pressure vessels|أوعية الضغط;Air receivers|خزانات الهواء المضغوط;Fall protection equipment|معدات الحماية من السقوط;Safety harnesses|أحزمة الأمان;Lifelines|حبال النجاة;Heavy transport equipment|معدات النقل الثقيل"}
 ];
-const loadLocal = () => { try { const s = JSON.parse(localStorage.getItem(LS)); if (Array.isArray(s)) return s; } catch {} return SAMPLE.slice(); };
-const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(certs)); } catch {} };
-const setMode = t => $("mode").textContent = t;
-certs = loadLocal(); setMode("Connecting to the shared database…");
+const CATS = [
+ {id:"equipment",icon:"crane",n:"Equipment and machinery inspections|فحص المعدات والآلات",d:"Our main service. Inspection of heavy equipment, lifting gear, tools, scaffolding, pressure equipment and fall protection.|خدمتنا الأساسية. فحص المعدات الثقيلة ومعدات الرفع والأدوات والسقالات ومعدات الضغط والحماية من السقوط.",
+  note:"Inspection scope and certificate validity follow the applicable requirements and the approved inspection scheme.|يُحدَّد نطاق الفحص ومدة صلاحية الشهادة وفق المتطلبات المعمول بها ونظام الفحص المعتمد."},
+ {id:"hse",icon:"shield",n:"HSE consultancy|استشارات الصحة والسلامة والبيئة",d:"Audits, risk assessments and documentation that keep your projects compliant.|عمليات تدقيق وتقييم مخاطر ووثائق تحافظ على امتثال مشاريعك.",
+  items:"HSE audits|تدقيق الصحة والسلامة والبيئة;Risk assessments|تقييم المخاطر;Job Safety Analysis (JSA)|تحليل سلامة العمل (JSA);Method statements|بيانات طريقة العمل;HSE plans|خطط الصحة والسلامة والبيئة;ISO 45001 consultancy|استشارات ISO 45001;Incident investigation|التحقيق في الحوادث;Safety documentation|وثائق السلامة;Contractor HSE support|دعم المقاولين في السلامة"},
+ {id:"training",icon:"cap",n:"Training and qualifications|التدريب والمؤهلات",d:"Practical safety courses, and international qualifications through approved partners.|دورات سلامة عملية، ومؤهلات دولية عبر شركاء معتمدين.",
+  items:"OSHA training (authorized providers)|تدريب OSHA (عبر جهات معتمدة);NEBOSH (approved learning partners)|NEBOSH (عبر شركاء تعليم معتمدين);IOSH (approved providers)|IOSH (عبر جهات معتمدة);NVQ (approved centres)|NVQ (عبر مراكز معتمدة);Work at height|العمل على المرتفعات;Scaffolding safety|سلامة السقالات;Lifting and rigging safety|سلامة الرفع والتربيط;Fire safety|السلامة من الحرائق;First aid|الإسعافات الأولية;Confined space safety|سلامة الأماكن المغلقة;Electrical safety|السلامة الكهربائية",
+  note:"Accredited qualifications are delivered through authorized providers, and their certificates are issued by the awarding body.|تُقدَّم المؤهلات المعتمدة عبر جهات مرخّصة، وتصدر شهاداتها من الجهة المانحة."},
+ {id:"fire",icon:"fire",n:"Fire and emergency services|خدمات الحريق والطوارئ",d:"Fire equipment, alarm systems, drills and emergency readiness.|معدات الحريق وأنظمة الإنذار وتمارين الإخلاء والجاهزية للطوارئ.",
+  items:"Fire equipment inspection|فحص معدات الحريق;Fire extinguisher maintenance|صيانة طفايات الحريق;Fire alarm system services|خدمات أنظمة إنذار الحريق;Emergency evacuation drills|تمارين الإخلاء;Fire safety audits|تدقيق السلامة من الحرائق;Emergency response training|التدريب على الاستجابة للطوارئ"},
+ {id:"manpower",icon:"people",n:"Manpower and recruitment|القوى العاملة والتوظيف",d:"Qualified HSE and lifting professionals for your projects.|كوادر مؤهلة في السلامة والرفع لمشاريعك.",
+  items:"HSE officers|مسؤولو السلامة;Safety supervisors|مشرفو السلامة;HSE engineers|مهندسو السلامة;Safety inspectors|مفتشو السلامة;Lifting supervisors|مشرفو الرفع;HSE document controllers|مراقبو وثائق السلامة",
+  note:"Provided in line with Saudi licensing requirements.|تُقدَّم وفق متطلبات الترخيص في المملكة العربية السعودية."}
+];
+const pick2 = s => { const [e, a] = String(s).split("|"); return L === "ar" ? (a || e) : e; };
+const list = s => s.split(";").map(pick2);
+const svgI = k => `<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+const itemName = en => { for (const g of EQ) for (const x of g.items.split(";")) if (x.split("|")[0] === en) return pick2(x); return en; };
+const catName = id => { const g = EQ.find(x => x.id === id) || CATS.find(x => x.id === id); return g ? pick2(g.n) : ""; };
+
+/* request statuses */
+const RS = ["New Request","Under Review","Quotation Sent","Awaiting Confirmation","Scheduled","Inspector Assigned","Inspection in Progress","Report Under Review","Completed","Certificate Issued","Reinspection Required","Cancelled"];
+const RS_AR = ["طلب جديد","قيد المراجعة","تم إرسال عرض السعر","بانتظار التأكيد","تمت الجدولة","تم تعيين المفتش","الفحص جارٍ","التقرير قيد المراجعة","مكتمل","تم إصدار الشهادة","يلزم إعادة الفحص","ملغي"];
+const rsName = s => L === "ar" ? (RS_AR[RS.indexOf(s)] || s) : s;
+const STATES = ["Active","Suspended","Revoked","Superseded"];
+
+/* ======== data ======== */
+const SAMPLE_C = [
+ {no:"SI-EQ-2612-0001",client:"Gulf Lifting Contracting",item:"Mobile cranes",make:"Liebherr LTM 1100",serial:"LTM-1100-4471",eqid:"GLC-MC-07",swl:"100 t",issued:"2026-12-02",expires:"2027-12-01",by:"Imran Khan",result:"Passed",loc:"Jubail",state:"Active"},
+ {no:"SI-EQ-2612-0002",client:"Eastern Star Scaffolding",item:"Scissor lifts",make:"Genie GS-3246",serial:"GS46-22190",eqid:"ESS-SL-03",swl:"318 kg",issued:"2026-12-10",expires:"2027-06-09",by:"Farhan Ali",result:"Passed",loc:"Dammam",state:"Active"},
+ {no:"SI-EQ-2512-0003",client:"Al Khobar Steel Works",item:"Forklifts",make:"Toyota 8FD50",serial:"FD50-77821",eqid:"AKS-FL-12",swl:"5 t",issued:"2025-12-01",expires:"2026-11-30",by:"Imran Khan",result:"Passed",loc:"Al Khobar",state:"Active"},
+ {no:"SI-EQ-2611-0004",client:"Red Sea Fabrication",item:"Air receivers",make:"Atlas Copco LV500",serial:"AR-500-3381",eqid:"RSF-AR-02",swl:"11 bar",issued:"2026-11-18",expires:"2027-11-17",by:"Farhan Ali",result:"Passed",loc:"Yanbu",state:"Suspended"}
+];
+const SAMPLE_R = [
+ {no:"REQ-2612-0001",mode:"inspection",company:"Gulf Lifting Contracting",name:"Ahmed Saleh",wa:"+966 5x xxx 0101",loc:"Jubail, Industrial City 2",cat:"heavy",type:"80 t mobile crane",qty:"2",date:"2026-12-28",notes:"Annual inspection before project start.",status:"Quotation Sent",created:1766150000000},
+ {no:"REQ-2612-0002",mode:"quote",company:"Najd Builders",name:"Faisal Omar",wa:"+966 5x xxx 0102",loc:"Riyadh",cat:"scaffold",type:"",qty:"",date:"",notes:"",status:"New Request",created:1766230000000}
+];
+let certs = store.get("si-certs") || SAMPLE_C.slice(), reqs = store.get("si-reqs") || SAMPLE_R.slice();
+let db = null, ready = false, modeKey = "modeWait", lastNew = null;
+const saveLocal = () => { store.set("si-certs", certs); store.set("si-reqs", reqs); };
+const live = () => db && ready;
+const paintMode = () => $("mode").textContent = t(modeKey);
 
 (async () => {
- const timer = setTimeout(() => { if (!ready) setMode("Offline demo: certificates are kept in this browser only."); }, 10000);
+ const timer = setTimeout(() => { if (!ready) { modeKey = "modeLocal"; paintMode(); } }, 10000);
  try { db = await window.claude?.use?.("db"); } catch { db = null; }
- if (!db) { clearTimeout(timer); setMode("Demo: certificates you issue are saved in this browser only."); return; }
+ if (!db) { clearTimeout(timer); modeKey = "modeLocal"; paintMode(); return; }
  db.collection("certs").onSnapshot(snap => {
-  clearTimeout(timer); ready = true;
-  certs = snap.docs.map(d => d.data());
-  setMode("Live: saved online, so a QR scan on any phone shows them.");
-  render();
-  const h = location.hash.slice(1); if (h.startsWith("c-")) verify(h.slice(2));
- }, () => { clearTimeout(timer); setMode("Could not reach the database. Showing this browser's copy."); });
+  clearTimeout(timer); ready = true; modeKey = "modeLive"; paintMode();
+  certs = snap.docs.map(d => d.data()); renderAll();
+  const h = location.hash.slice(1); if (h.startsWith("c-")) verify(h.slice(2)); else if (lastQ) verify(lastQ);
+ }, () => { clearTimeout(timer); modeKey = "modeLocal"; paintMode(); });
+ db.collection("requests").onSnapshot(snap => { reqs = snap.docs.map(d => d.data()); renderReqs(); renderStats(); }, () => {});
 })();
 
-const nextNo = kind => {
- const d = new Date(); const ym = String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1);
- const max = certs.reduce((m, c) => Math.max(m, +String(c.no).slice(-4) || 0), 0);
- return `ANI-${kind}-${ym}-${String(max + 1).padStart(4, "0")}`;
+const status = c => {
+ if (c.state && c.state !== "Active") return c.state.toLowerCase();
+ if (c.result === "Failed") return "rejected";
+ return c.expires >= today() ? "valid" : "expired";
 };
-
-/* animated numbers */
+const link = no => BASE + "#c-" + no;
+const seq = arr => arr.reduce((m, x) => Math.max(m, +String(x.no).slice(-4) || 0), 0) + 1;
+const ym = () => { const d = new Date(); return String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1); };
 const count = (el, to) => {
- const from = +el.dataset.v || 0; el.dataset.v = to;
+ if (!el) return; const from = +el.dataset.v || 0; el.dataset.v = to;
  if (still || from === to) { el.textContent = to; return; }
- const t0 = performance.now(), dur = 700;
- const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
- requestAnimationFrame(step);
+ const t0 = performance.now(); const step = n => { const k = Math.min(1, (n - t0) / 700); el.textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
 };
 
-/* ---------- admin ---------- */
-const kind = () => $("k-tr").checked ? "TR" : "EQ";
-const syncKind = () => document.querySelectorAll("[data-k]").forEach(el => el.hidden = el.dataset.k !== kind());
-$("k-eq").addEventListener("change", syncKind); $("k-tr").addEventListener("change", syncKind);
+/* ======== request form state ======== */
+let rMode = "inspection", rCat = "", rPhoto = "";
+const dropDefault = () => `<span class="ico" style="margin:0 auto 8px">${svgI("camera")}</span><b>${t("dropB")}</b><br><span class="note">${t("dropS")}</span>`;
+const syncReqForm = () => {
+ $("rqKick").textContent = t(rMode === "quote" ? "kQuo" : "kReq");
+ $("rqH").textContent = t(rMode === "quote" ? "qtH" : "rqH");
+ $("rSubmit").textContent = t(rMode === "quote" ? "submitQ" : "submit");
+ const photo = $("how-photo").checked;
+ $("rseg").classList.toggle("b2", photo);
+ $("catBox").hidden = photo; $("drop").hidden = !photo;
+ $("dropTxt").innerHTML = rPhoto ? `<img src="${rPhoto}" alt=""><br><span class="note">${t("dropChange")}</span>` : dropDefault();
+};
+const markCat = () => document.querySelectorAll("[data-pc]").forEach(b => b.classList.toggle("on", b.dataset.pc === rCat));
 
-$("f").addEventListener("submit", async e => {
+/* ======== static rendering ======== */
+const renderStatic = () => {
+ document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+ $("lang").textContent = L === "ar" ? "English" : "العربية";
+ document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+ document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = t(el.dataset.tp));
+ $("h1").setAttribute("aria-label", t("heroL1") + " " + t("rot").join(" ") + " " + t("heroL3"));
+ $("h1").innerHTML = `<span aria-hidden="true"><span class="w" style="--i:0">${t("heroL1")}</span><br><span class="w" style="--i:1"><span class="rot" id="rot">${t("rot")[0]}</span></span><br><span class="w hl" style="--i:2">${t("heroL3")}</span></span>`;
+ const half = n => EQ.flatMap(g => list(g.items)).filter((_, i) => i % 2 === n).slice(0, 12).map(x => `<span>${esc(x)}</span>`).join("");
+ $("m1").innerHTML = half(0) + half(0); $("m2").innerHTML = half(1) + half(1);
+ $("pick").innerHTML = EQ.map(g => `<a class="tile glass spot" href="#request" data-cat="${g.id}"><span class="ico">${svgI(g.icon)}</span><span><b>${pick2(g.n)}</b><small>${pick2(g.d)}</small></span></a>`).join("")
+  + `<a class="tile glass photo spot" href="#request" data-photo="1"><span class="ico">${svgI("camera")}</span><span><b>${t("photoT")}</b><small>${t("photoS")}</small></span></a>`;
+ $("svcCards").innerHTML = CATS.map(c => `<div class="card glass spot"><div class="ico">${svgI(c.icon)}</div><h3>${pick2(c.n)}</h3><p>${pick2(c.d)}</p><a class="more" href="#services" data-go="${c.id}">${t("learn")} ${L === "ar" ? "←" : "→"}</a></div>`).join("");
+ $("flow").innerHTML = t("flow").map(([h, p], i) => `<div class="glass"><b>${i + 1}</b><h3>${h}</h3><p>${p}</p></div>`).join("");
+ $("faqs").innerHTML = t("faq").map(([q, a], i) => `<details class="glass"${i ? "" : " open"}><summary>${q}<i aria-hidden="true"></i></summary><div class="ans"><p>${a}</p></div></details>`).join("");
+ $("cats").innerHTML = CATS.map(c => {
+  const body = c.id === "equipment"
+   ? `<div class="sub">${EQ.map(g => `<div><h3>${pick2(g.n)}</h3><div class="chips">${list(g.items).map(x => `<span>${esc(x)}</span>`).join("")}</div><div class="btns" style="margin-top:12px"><a class="btn sm" href="#request" data-cat="${g.id}">${t("reqThis")}</a><a class="btn sm ghost" href="#quote" data-cat="${g.id}">${t("quoteThis")}</a></div></div>`).join("")}</div>`
+   : `<div class="chips" style="margin-top:16px">${list(c.items).map(x => `<span>${esc(x)}</span>`).join("")}</div>`;
+  const btns = c.id === "equipment" ? "" : `<div class="btns"><a class="btn sm" href="#request" data-cat="${c.id}">${t("reqSvc")}</a><a class="btn sm ghost" href="#quote" data-cat="${c.id}">${t("quoteThis")}</a></div>`;
+  return `<div class="cat glass" id="cat-${c.id}"><div class="top"><span class="ico">${svgI(c.icon)}</span><div><h2 style="font-size:clamp(22px,2.6vw,30px);margin-bottom:6px">${pick2(c.n)}</h2><p>${pick2(c.d)}</p></div>${btns}</div>${body}${c.note ? `<div class="caveat">${pick2(c.note)}</div>` : ""}</div>`;
+ }).join("");
+ $("catpick").innerHTML = EQ.concat(CATS.filter(c => c.id !== "equipment")).map(g => `<button type="button" class="ghost" data-pc="${g.id}">${pick2(g.n)}</button>`).join("");
+ $("nextList").innerHTML = t("next").map(x => `<li>${x}</li>`).join("");
+ $("roles").innerHTML = t("roles").map(([h, p, items, tag], i) => `<div class="card glass spot"><span class="tag${i === 2 ? " live" : ""}">${tag}</span><h3>${h}</h3><p>${p}</p><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>${i === 2 ? `<a class="btn" href="#admin">${t("openAdmin")}</a>` : `<button class="ghost" disabled style="opacity:.6;cursor:default">${t("phase")}</button>`}</div>`).join("");
+ $("waLinks").innerHTML = WHATSAPP
+  ? t("waT").map(x => `<a class="btn sm ghost" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("SAFEINSPECT: " + x)}" target="_blank" rel="noopener">${x}</a>`).join("")
+  : `<span class="note">${t("waMissing")}</span><a class="btn sm" href="#request">${t("aBook")}</a>`;
+ const ke = $("equip").value; $("equip").innerHTML = EQ.map(g => `<optgroup label="${esc(pick2(g.n))}">${g.items.split(";").map(x => `<option value="${esc(x.split("|")[0])}">${esc(pick2(x))}</option>`).join("")}</optgroup>`).join(""); if (ke) $("equip").value = ke;
+ const kv = $("valid").value || "12"; $("valid").innerHTML = [6, 12, 24].map(m => `<option value="${m}">${t("months")[m]}</option>`).join(""); $("valid").value = kv;
+ const kr = $("result").value || "Passed"; $("result").innerHTML = ["Passed", "Conditional", "Failed"].map(r => `<option value="${r}">${t("results")[r]}</option>`).join(""); $("result").value = kr;
+ const kf = $("rfilt").value; $("rfilt").innerHTML = `<option value="">${t("all")}</option>` + RS.map(s => `<option value="${s}">${esc(rsName(s))}</option>`).join(""); $("rfilt").value = kf;
+ const kc = $("filt").value; $("filt").innerHTML = `<option value="">${t("all")}</option>` + Object.keys(T.en.st).map(s => `<option value="${s}">${t("st")[s]}</option>`).join(""); $("filt").value = kc;
+ $("stats").innerHTML = "";
+ paintMode(); syncReqForm(); markCat();
+};
+
+/* ======== request form ======== */
+$("how-cat").addEventListener("change", syncReqForm); $("how-photo").addEventListener("change", syncReqForm);
+$("catpick").addEventListener("click", e => { const b = e.target.closest("[data-pc]"); if (!b) return; rCat = rCat === b.dataset.pc ? "" : b.dataset.pc; markCat(); });
+const shrink = file => new Promise((res, rej) => {
+ const img = new Image(), url = URL.createObjectURL(file);
+ img.onload = () => { const s = Math.min(1, 360 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", .72)); };
+ img.onerror = rej; img.src = url;
+});
+const takePhoto = async f => { if (!f || !f.type.startsWith("image/")) return; try { rPhoto = await shrink(f); syncReqForm(); } catch {} };
+$("photo").addEventListener("change", e => takePhoto(e.target.files[0]));
+["dragover", "dragenter"].forEach(x => $("drop").addEventListener(x, e => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave", "drop"].forEach(x => $("drop").addEventListener(x, () => $("drop").classList.remove("over")));
+$("drop").addEventListener("drop", e => { e.preventDefault(); takePhoto(e.dataTransfer.files[0]); });
+
+const resetReq = () => { $("rf").hidden = false; $("rDone").hidden = true; syncReqForm(); };
+$("rf").addEventListener("submit", async e => {
  e.preventDefault();
- const k = kind();
- if (k === "TR" && !$("trainee").value.trim()) { $("fmsg").textContent = "Enter the trainee name."; return; }
- const c = {no: nextNo(k), kind: k, client: $("client").value.trim(), issued: $("issued").value, by: $("by").value.trim(), result: $("result").value, loc: $("loc").value.trim(), created: Date.now()};
- c.expires = addMonths(c.issued, +$("valid").value);
- if (k === "EQ") Object.assign(c, {item: $("equip").value, serial: $("serial").value.trim(), swl: $("swl").value.trim()});
- else Object.assign(c, {item: $("course").value, trainee: $("trainee").value.trim(), idno: $("idno").value.trim()});
- $("fmsg").textContent = "Saving…"; lastNew = c.no;
- try {
-  if (db && ready) await db.doc("certs/" + c.no).set(c);
-  else { certs.unshift(c); saveLocal(); render(); }
-  $("fmsg").textContent = "Issued " + c.no;
-  ["client","serial","swl","trainee","idno","loc"].forEach(i => $(i).value = "");
-  openCert(c);
- } catch (err) { $("fmsg").textContent = "Not saved: only the owner and editors can issue certificates."; }
+ const v = id => $(id).value.trim();
+ if (!v("rCompany") || !v("rName") || !v("rWa") || !v("rLoc")) { $("rmsg").textContent = t("needFields"); return; }
+ if (v("rWa").replace(/\D/g, "").length < 8) { $("rmsg").textContent = t("needWa"); return; }
+ const photo = $("how-photo").checked;
+ const r = {no: `REQ-${ym()}-${String(seq(reqs)).padStart(4, "0")}`, mode: rMode, company: v("rCompany"), name: v("rName"), wa: v("rWa"), loc: v("rLoc"), cat: photo ? "" : rCat, type: v("rType"), qty: v("rQty"), date: v("rDate"), notes: v("rNotes"), photo: photo ? rPhoto : "", status: "New Request", created: Date.now(), lang: L};
+ $("rmsg").textContent = t("saving"); lastNew = r.no;
+ const local = () => { reqs.unshift(r); saveLocal(); renderReqs(); renderStats(); };
+ try { if (live()) await db.doc("requests/" + r.no).set(r); else local(); } catch { local(); }
+ $("rmsg").textContent = "";
+ const waText = encodeURIComponent(`SAFEINSPECT ${r.no}\n${r.company} - ${r.name}\n${r.loc}`);
+ $("rDone").innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-24"/></svg><h2 style="margin:0">${t("doneH")}</h2><p class="lead" style="margin:0">${t("doneP")}</p><div class="big" dir="ltr">${esc(r.no)}</div><div class="acts" style="justify-content:center">${WHATSAPP ? `<a class="btn wbtn" href="https://wa.me/${WHATSAPP}?text=${waText}" target="_blank" rel="noopener">${t("doneWa")}</a>` : ""}<button class="ghost" id="again">${t("doneNew")}</button><a class="btn ghost" href="#home">${t("doneHome")}</a></div>`;
+ $("rf").hidden = true; $("rDone").hidden = false; $("rDone").classList.remove("enter"); void $("rDone").offsetWidth; $("rDone").classList.add("enter");
+ $("again").addEventListener("click", resetReq);
+ ["rCompany","rName","rWa","rLoc","rType","rQty","rDate","rNotes"].forEach(i => $(i).value = "");
+ rPhoto = ""; rCat = ""; markCat();
+ scrollTo({top: 0, behavior: still ? "auto" : "smooth"});
 });
 
-const render = () => {
- const q = $("search").value.trim().toLowerCase(), f = $("filt").value;
- const list = certs.slice().sort((a, b) => String(b.no).slice(-4).localeCompare(String(a.no).slice(-4)))
-  .filter(c => (!f || status(c) === f) && (!q || [c.no, c.client, c.serial, c.trainee, c.item].join(" ").toLowerCase().includes(q)));
- const n = s => certs.filter(c => status(c) === s).length;
- if (!$("stats").children.length) $("stats").innerHTML = [["all","Issued","var(--ink)"],["valid","Valid","var(--ok)"],["expired","Expired","var(--bad)"],["fail","Failed","var(--warn)"]].map(([k, l, col]) => `<div class="glass"><b id="s-${k}" style="color:${col}">0</b><span>${l}</span></div>`).join("");
- count($("s-all"), certs.length); count($("s-valid"), n("valid")); count($("s-expired"), n("expired")); count($("s-fail"), n("fail"));
- $("trust").innerHTML = `<div><b id="t1">0</b><span>Certificates on record</span></div><div><b id="t2">0</b><span>Valid right now</span></div><div><b>24/7</b><span>Online verification</span></div>`;
- count($("t1"), certs.length); count($("t2"), n("valid"));
- $("rows").innerHTML = list.map(c => { const s = status(c); return `<tr class="${c.no === lastNew ? "new" : ""}">
-  <td><b>${esc(c.no)}</b></td><td>${esc(c.client)}</td>
-  <td>${esc(c.kind === "TR" ? c.trainee + " · " + c.item : c.item + (c.serial ? " · " + c.serial : ""))}</td>
-  <td>${esc(nice(c.expires))}</td><td><span class="pill2 ${s}">${LBL[s]}</span></td>
-  <td><div class="rowacts"><button class="sm" data-open="${esc(c.no)}">Open</button><button class="sm ghost" data-del="${esc(c.no)}">Delete</button></div></td></tr>`; }).join("");
- $("empty").hidden = certs.length > 0;
- $("samples").innerHTML = '<span class="note" style="align-self:center">Try:</span>' + certs.slice(0, 3).map(c => `<button class="sm ghost" data-try="${esc(c.no)}">${esc(c.no)}</button>`).join("");
+/* ======== admin: requests ======== */
+const renderReqs = () => {
+ const q = $("rsearch").value.trim().toLowerCase(), f = $("rfilt").value;
+ const rows = reqs.slice().sort((a, b) => (b.created || 0) - (a.created || 0)).filter(r => (!f || r.status === f) && (!q || [r.no, r.company, r.name, r.loc, r.type].join(" ").toLowerCase().includes(q)));
+ $("rrows").innerHTML = rows.map(r => {
+  const ph = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(r.photo || "") ? `<img class="thumb" src="${r.photo}" alt="">` : "";
+  const wa = String(r.wa || "").replace(/\D/g, "");
+  const need = catName(r.cat) || r.type || "—";
+  const det = [r.cat && r.type, r.qty && t("qty") + " " + r.qty, r.loc, r.date && nice(r.date)].filter(Boolean).join(" · ");
+  return `<tr class="${r.no === lastNew ? "new" : ""}"><td class="no">${esc(r.no)}<small>${r.mode === "quote" ? t("quoteTag") : t("inspTag")}</small></td>
+  <td>${esc(r.company)}<small>${esc(r.name)} · <span dir="ltr" style="white-space:nowrap">${esc(r.wa)}</span></small></td>
+  <td>${esc(need)}<small>${esc(det)}</small></td>
+  <td>${ph}</td>
+  <td><select data-rs="${esc(r.no)}" aria-label="${t("thStatus")}">${RS.map(s => `<option value="${s}"${s === r.status ? " selected" : ""}>${esc(rsName(s))}</option>`).join("")}</select></td>
+  <td><div class="rowacts">${wa ? `<a class="btn sm wbtn" href="https://wa.me/${wa}?text=${encodeURIComponent("SAFEINSPECT " + r.no)}" target="_blank" rel="noopener">${t("waCust")}</a>` : ""}<button class="sm ghost" data-ic="${esc(r.no)}">${t("issueFor")}</button><button class="sm ghost" data-rd="${esc(r.no)}">${t("del")}</button></div></td></tr>`;
+ }).join("");
+ $("rempty").hidden = reqs.length > 0;
 };
-$("search").addEventListener("input", render); $("filt").addEventListener("change", render);
-$("samples").addEventListener("click", e => { const b = e.target.closest("[data-try]"); if (b) { $("vq").value = b.dataset.try; verify(b.dataset.try); } });
+$("rsearch").addEventListener("input", renderReqs); $("rfilt").addEventListener("change", renderReqs);
+$("rrows").addEventListener("change", async e => {
+ const s = e.target.closest("[data-rs]"); if (!s) return;
+ const r = reqs.find(x => x.no === s.dataset.rs); if (!r) return;
+ try { if (live()) await db.doc("requests/" + r.no).update({status: s.value}); else { r.status = s.value; saveLocal(); renderStats(); } } catch { s.value = r.status; }
+});
+$("rrows").addEventListener("click", async e => {
+ const d = e.target.closest("[data-rd]"), ic = e.target.closest("[data-ic]");
+ if (ic) { const r = reqs.find(x => x.no === ic.dataset.ic); if (r) { $("client").value = r.company; $("loc").value = r.loc; showTab("cert"); $("client").focus(); } }
+ if (d) {
+  if (d.dataset.sure !== "1") { d.dataset.sure = "1"; d.textContent = t("sure"); setTimeout(() => { d.dataset.sure = ""; d.textContent = t("del"); }, 3000); return; }
+  try { if (live()) await db.doc("requests/" + d.dataset.rd).delete(); else { reqs = reqs.filter(r => r.no !== d.dataset.rd); saveLocal(); renderReqs(); renderStats(); } } catch {}
+ }
+});
+
+/* ======== admin: certificates ======== */
+$("issued").value = today();
+$("f").addEventListener("submit", async e => {
+ e.preventDefault();
+ const v = id => $(id).value.trim();
+ if (!v("client") || !v("by")) { $("fmsg").textContent = t("needAdmin"); return; }
+ const c = {no: `SI-EQ-${ym()}-${String(seq(certs)).padStart(4, "0")}`, client: v("client"), item: $("equip").value, make: v("make"), serial: v("serial"), eqid: v("eqid"), swl: v("swl"), issued: $("issued").value || today(), by: v("by"), result: $("result").value, loc: v("loc"), state: "Active", created: Date.now()};
+ c.expires = addMonths(c.issued, +$("valid").value);
+ lastNew = c.no;
+ try {
+  if (live()) await db.doc("certs/" + c.no).set(c); else { certs.unshift(c); saveLocal(); renderAll(); }
+  $("fmsg").textContent = t("issued") + " " + c.no;
+  ["client","make","serial","eqid","swl","loc"].forEach(i => $(i).value = "");
+  openCert(c);
+ } catch { $("fmsg").textContent = t("notSaved"); }
+});
+const renderCerts = () => {
+ const q = $("search").value.trim().toLowerCase(), f = $("filt").value;
+ const rows = certs.slice().sort((a, b) => String(b.no).slice(-4).localeCompare(String(a.no).slice(-4))).filter(c => (!f || status(c) === f) && (!q || [c.no, c.client, c.serial, c.eqid, c.item].join(" ").toLowerCase().includes(q)));
+ $("rows").innerHTML = rows.map(c => { const s = status(c); return `<tr class="${c.no === lastNew ? "new" : ""}"><td class="no" dir="ltr">${esc(c.no)}</td><td>${esc(c.client)}</td><td>${esc(itemName(c.item))}<small dir="ltr">${esc([c.make, c.serial].filter(Boolean).join(" · "))}</small></td><td>${esc(nice(c.expires))}</td>
+  <td><span class="pill2 ${s}">${t("st")[s]}</span><br><select data-cs="${esc(c.no)}" aria-label="${t("thStatus")}" style="margin-top:6px">${STATES.map(x => `<option value="${x}"${x === (c.state || "Active") ? " selected" : ""}>${x === "Active" ? t("active") : t("st")[x.toLowerCase()]}</option>`).join("")}</select></td>
+  <td><div class="rowacts"><button class="sm" data-open="${esc(c.no)}">${t("open")}</button><button class="sm ghost" data-del="${esc(c.no)}">${t("del")}</button></div></td></tr>`; }).join("");
+ $("empty").hidden = certs.length > 0;
+ $("samples").innerHTML = `<span class="note" style="align-self:center">${t("vTry")}</span>` + certs.slice().sort((a, b) => String(a.no).slice(-4).localeCompare(String(b.no).slice(-4))).slice(0, 4).map(c => `<button class="sm ghost" data-try="${esc(c.no)}" dir="ltr">${esc(c.no)}</button>`).join("");
+ $("trust").innerHTML = `<div><b id="t1">0</b><span>${t("tr1")}</span></div><div><b id="t2">0</b><span>${t("tr2")}</span></div><div><b>24/7</b><span>${t("tr3")}</span></div>`;
+ count($("t1"), certs.length); count($("t2"), certs.filter(c => status(c) === "valid").length);
+};
+$("search").addEventListener("input", renderCerts); $("filt").addEventListener("change", renderCerts);
+$("rows").addEventListener("change", async e => {
+ const s = e.target.closest("[data-cs]"); if (!s) return; const c = certs.find(x => x.no === s.dataset.cs); if (!c) return;
+ try { if (live()) await db.doc("certs/" + c.no).update({state: s.value}); else { c.state = s.value; saveLocal(); renderAll(); } } catch { s.value = c.state || "Active"; }
+});
 $("rows").addEventListener("click", async e => {
  const o = e.target.closest("[data-open]"), d = e.target.closest("[data-del]");
  if (o) openCert(certs.find(c => c.no === o.dataset.open));
  if (d) {
-  const no = d.dataset.del;
-  if (d.dataset.sure !== "1") { d.dataset.sure = "1"; d.textContent = "Sure?"; setTimeout(() => { d.dataset.sure = ""; d.textContent = "Delete"; }, 3000); return; }
-  try { if (db && ready) await db.doc("certs/" + no).delete(); else { certs = certs.filter(c => c.no !== no); saveLocal(); render(); } } catch {}
+  if (d.dataset.sure !== "1") { d.dataset.sure = "1"; d.textContent = t("sure"); setTimeout(() => { d.dataset.sure = ""; d.textContent = t("del"); }, 3000); return; }
+  try { if (live()) await db.doc("certs/" + d.dataset.del).delete(); else { certs = certs.filter(c => c.no !== d.dataset.del); saveLocal(); renderAll(); } } catch {}
  }
 });
+const renderStats = () => {
+ if (!$("stats").children.length) $("stats").innerHTML = [["sReq","var(--ink)"],["sNew","var(--o2)"],["sValid","var(--ok)"],["sExp","var(--bad)"]].map(([k, col], i) => `<div class="glass"><b id="s${i}" style="color:${col}">0</b><span>${t(k)}</span></div>`).join("");
+ count($("s0"), reqs.length); count($("s1"), reqs.filter(r => r.status === "New Request").length);
+ count($("s2"), certs.filter(c => status(c) === "valid").length); count($("s3"), certs.filter(c => ["expired", "rejected"].includes(status(c))).length);
+};
+const showTab = k => { $("tReq").classList.toggle("on", k === "req"); $("tCert").classList.toggle("on", k === "cert"); $("pReq").hidden = k !== "req"; $("pCert").hidden = k !== "cert"; };
+$("tReq").addEventListener("click", () => showTab("req")); $("tCert").addEventListener("click", () => showTab("cert"));
+const renderAll = () => { renderCerts(); renderStats(); };
 
-/* ---------- certificate ---------- */
+/* ======== certificate modal, PDF, sticker (English, as issued documents) ======== */
 let cur = null;
-const rowsOf = c => c.kind === "TR"
- ? [["Trainee", c.trainee], ["ID / Iqama", c.idno], ["Course", c.item], ["Company", c.client], ["Trainer", c.by], ["Result", c.result], ["Location", c.loc], ["Issued", nice(c.issued)], ["Valid until", nice(c.expires)]]
- : [["Client", c.client], ["Equipment", c.item], ["Serial no.", c.serial], ["Capacity (SWL)", c.swl], ["Inspector", c.by], ["Result", c.result], ["Location", c.loc], ["Inspected", nice(c.issued)], ["Next inspection due", nice(c.expires)]];
-const kv = c => rowsOf(c).filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
-const makeQR = (el, no, size = 256) => { el.innerHTML = ""; if (window.QRCode) new QRCode(el, {text: link(no), width: size, height: size, colorDark: "#06303a", correctLevel: QRCode.CorrectLevel.M}); else el.textContent = "QR"; };
-makeQR($("heroqr"), "ANI-EQ-2612-0001", 200);
-
+const E = T.en;
+const certRows = c => [["client", c.client], ["item", String(c.item || "").replace(/s$/, "")], ["make", c.make], ["serial", c.serial], ["eqid", c.eqid], ["swl", c.swl], ["by", c.by], ["result", c.result], ["loc", c.loc], ["issued", niceEn(c.issued)], ["expires", niceEn(c.expires)]].filter(r => r[1]);
+const makeQR = (el, no, size = 256) => { el.innerHTML = ""; if (window.QRCode) new QRCode(el, {text: link(no), width: size, height: size, colorDark: "#0b2250", correctLevel: QRCode.CorrectLevel.M}); else el.textContent = "QR"; };
+makeQR($("heroqr"), "SI-EQ-2612-0001", 200);
 const openCert = c => {
  if (!c) return; cur = c;
- $("cert").innerHTML = `<div class="top"><div><div style="font:800 19px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em">${CO}</div><div class="sign">Third-party inspection and training</div></div><div class="no">${esc(c.no)}</div></div>
-  <h2>${c.kind === "TR" ? "Training certificate" : "Certificate of inspection"}</h2>
-  <div class="sign">${c.kind === "TR" ? "This certifies that the person below completed the course and passed the assessment." : "The equipment below was examined and found as stated in the result."}</div>
-  <dl class="kv">${kv(c)}</dl>
-  <div class="foot"><div class="sign"><b>${esc(c.by)}</b>${c.kind === "TR" ? "Trainer" : "Inspector"}, ${CO}</div><div style="text-align:center"><div class="qr" id="qr"></div><div class="sign">Scan to verify</div></div></div>`;
- makeQR($("qr"), c.no);
- $("mmsg").textContent = "";
+ $("cert").innerHTML = `<div class="top"><div><div style="font:800 20px 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em">SAFEINSPECT</div><div style="letter-spacing:.14em;font-size:11px;font-weight:700;color:#ff7a1a">INSPECT • VERIFY • PROTECT</div></div><div class="no">${esc(c.no)}</div></div>
+  <h2>Certificate of inspection</h2><div class="sign">The equipment below was examined in line with the approved inspection scheme and found as stated in the result.</div>
+  <dl class="kv">${certRows(c).map(([k, v]) => `<dt>${E.kv[k]}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+  <div class="foot"><div class="sign"><b>${esc(c.by)}</b>Inspector · Reviewed and authorized by SAFEINSPECT</div><div style="text-align:center"><div class="qr" id="qr"></div><div class="sign">Scan to verify</div></div></div>`;
+ makeQR($("qr"), c.no); $("mmsg").textContent = "";
  $("modal").classList.add("open"); $("close").focus();
 };
 const closeM = () => $("modal").classList.remove("open");
 $("close").addEventListener("click", closeM);
 $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeM(); });
-addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
-
+addEventListener("keydown", e => { if (e.key === "Escape") { closeM(); $("waPop").hidden = true; } });
 const qrData = () => { const cv = $("qr").querySelector("canvas"); return cv ? cv.toDataURL("image/png") : null; };
 const save = async (filename, data) => {
  const dl = await window.claude?.use?.("downloads").catch(() => null);
- if (!dl) {
-  const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data]));
-  const a = Object.assign(document.createElement("a"), {href: url, download: filename});
-  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-  $("mmsg").textContent = "Saved " + filename; return;
- }
- try { await dl.save({filename, data}); $("mmsg").textContent = "Saved " + filename; } catch { $("mmsg").textContent = "Download was cancelled."; }
+ if (dl) { try { await dl.save({filename, data}); $("mmsg").textContent = t("saved") + " " + filename; } catch { $("mmsg").textContent = t("cancelled"); } return; }
+ const url = URL.createObjectURL(data); const a = Object.assign(document.createElement("a"), {href: url, download: filename});
+ document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); $("mmsg").textContent = t("saved") + " " + filename;
 };
-
+const stColor = s => ({valid: [15, 138, 75], rejected: [178, 106, 0], suspended: [178, 106, 0], superseded: [110, 80, 200]}[s] || [198, 40, 40]);
 $("pdf").addEventListener("click", async () => {
  if (!cur || !window.jspdf) { $("mmsg").textContent = "PDF library did not load."; return; }
- const c = cur, doc = new window.jspdf.jsPDF({unit: "mm", format: "a4"});
- doc.setFillColor(6, 48, 58); doc.rect(0, 0, 210, 297, "F");
- doc.setFillColor(255, 198, 26); doc.rect(6, 6, 198, 285, "F");
- doc.setFillColor(255, 255, 255); doc.rect(10, 10, 190, 277, "F");
- doc.setTextColor(6, 48, 58); doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text(CO, 20, 28);
- doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(91, 99, 102); doc.text("Third-party inspection and training", 20, 34);
- doc.setFillColor(6, 48, 58); doc.roundedRect(138, 21, 52, 10, 2, 2, "F"); doc.setTextColor(255, 198, 26); doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.text(c.no, 164, 27.6, {align: "center"});
- doc.setTextColor(6, 48, 58); doc.setFontSize(26); doc.text(c.kind === "TR" ? "Training certificate" : "Certificate of inspection", 20, 58);
- doc.setFillColor(255, 198, 26); doc.rect(20, 63, 40, 2, "F");
+ const c = cur, s = status(c), doc = new window.jspdf.jsPDF({unit: "mm", format: "a4"});
+ doc.setFillColor(11, 34, 80); doc.rect(0, 0, 210, 297, "F"); doc.setFillColor(255, 122, 26); doc.rect(6, 6, 198, 285, "F"); doc.setFillColor(255, 255, 255); doc.rect(10, 10, 190, 277, "F");
+ doc.setTextColor(11, 34, 80); doc.setFont("helvetica", "bold"); doc.setFontSize(20); doc.text("SAFEINSPECT", 20, 28);
+ doc.setTextColor(255, 122, 26); doc.setFontSize(8); doc.text("INSPECT  -  VERIFY  -  PROTECT", 20, 34);
+ doc.setFillColor(11, 34, 80); doc.roundedRect(136, 21, 54, 10, 2, 2, "F"); doc.setTextColor(255, 159, 67); doc.setFontSize(11); doc.text(c.no, 163, 27.6, {align: "center"});
+ doc.setTextColor(11, 34, 80); doc.setFontSize(26); doc.text("Certificate of inspection", 20, 58); doc.setFillColor(255, 122, 26); doc.rect(20, 63, 40, 2, "F");
  let y = 80; doc.setFontSize(12);
- rowsOf(c).filter(r => r[1]).forEach(([k, v]) => { doc.setFont("helvetica", "normal"); doc.setTextColor(91, 99, 102); doc.text(k, 20, y); doc.setFont("helvetica", "bold"); doc.setTextColor(22, 25, 27); doc.text(String(v), 80, y); y += 11; });
- const s = status(c); doc.setFillColor(...(s === "valid" ? [15, 138, 75] : s === "fail" ? [178, 106, 0] : [198, 40, 40]));
- doc.roundedRect(20, y + 2, 60, 12, 2, 2, "F"); doc.setTextColor(255, 255, 255); doc.text(LBL[s].toUpperCase(), 50, y + 10, {align: "center"});
+ certRows(c).forEach(([k, v]) => { doc.setFont("helvetica", "normal"); doc.setTextColor(91, 102, 128); doc.text(E.kv[k], 20, y); doc.setFont("helvetica", "bold"); doc.setTextColor(20, 32, 58); doc.text(String(v), 80, y); y += 10; });
+ doc.setFillColor(...stColor(s)); doc.roundedRect(20, y + 2, 60, 12, 2, 2, "F"); doc.setTextColor(255, 255, 255); doc.text(E.st[s].toUpperCase(), 50, y + 10, {align: "center"});
  const img = qrData(); if (img) doc.addImage(img, "PNG", 140, 205, 50, 50);
- doc.setTextColor(91, 99, 102); doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.text("Scan to verify", 165, 261, {align: "center"});
- doc.setDrawColor(200); doc.line(20, 250, 100, 250); doc.setTextColor(22, 25, 27); doc.setFontSize(12); doc.text(String(c.by || ""), 20, 246);
- doc.setFontSize(10); doc.setTextColor(91, 99, 102); doc.text((c.kind === "TR" ? "Trainer" : "Inspector") + ", " + CO, 20, 256);
- doc.text("Verify online with the certificate number or QR code.", 20, 275);
+ doc.setTextColor(91, 102, 128); doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.text("Scan to verify", 165, 261, {align: "center"});
+ doc.setDrawColor(200); doc.line(20, 250, 110, 250); doc.setTextColor(20, 32, 58); doc.setFontSize(12); doc.text(String(c.by || ""), 20, 246);
+ doc.setFontSize(10); doc.setTextColor(91, 102, 128); doc.text("Inspector - Reviewed and authorized by SAFEINSPECT", 20, 256);
+ doc.text("Verify this certificate online with its number or QR code.", 20, 275);
  await save(c.no + ".pdf", doc.output("blob"));
 });
-
 $("png").addEventListener("click", async () => {
  if (!cur) return; const img = qrData(); if (!img) return;
- const cv = document.createElement("canvas"); cv.width = 600; cv.height = 760; const g = cv.getContext("2d");
- const s = status(cur);
- g.fillStyle = "#06303a"; g.fillRect(0, 0, 600, 760);
- g.fillStyle = s === "valid" ? "#0f8a4b" : s === "fail" ? "#b26a00" : "#c62828"; g.fillRect(20, 20, 560, 110);
- g.fillStyle = "#fff"; g.font = "800 58px 'Plus Jakarta Sans', sans-serif"; g.textAlign = "center"; g.fillText(s === "valid" ? "INSPECTED" : LBL[s].toUpperCase(), 300, 96);
- g.fillRect(70, 150, 460, 460);
- const im = new Image(); im.src = img; await im.decode(); g.drawImage(im, 90, 170, 420, 420);
- g.fillStyle = "#ffc61a"; g.font = "800 40px 'Plus Jakarta Sans', sans-serif"; g.fillText(cur.no, 300, 670);
- g.fillStyle = "#fff"; g.font = "28px Inter, sans-serif"; g.fillText("Next due " + nice(cur.expires), 300, 720);
- const blob = await new Promise(r => cv.toBlob(r, "image/png"));
- await save(cur.no + "-sticker.png", blob);
+ const cv = document.createElement("canvas"); cv.width = 600; cv.height = 780; const g = cv.getContext("2d"), s = status(cur);
+ g.fillStyle = "#0b2250"; g.fillRect(0, 0, 600, 780);
+ g.fillStyle = `rgb(${stColor(s).join(",")})`; g.fillRect(20, 20, 560, 110);
+ g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "800 56px 'Plus Jakarta Sans', sans-serif"; g.fillText(s === "valid" ? "INSPECTED" : E.st[s].toUpperCase(), 300, 96);
+ g.fillRect(70, 150, 460, 460); const im = new Image(); im.src = img; await im.decode(); g.drawImage(im, 90, 170, 420, 420);
+ g.fillStyle = "#ff9f43"; g.font = "800 38px 'Plus Jakarta Sans', sans-serif"; g.fillText(cur.no, 300, 668);
+ g.fillStyle = "#fff"; g.font = "26px Inter, sans-serif"; g.fillText("Next due " + niceEn(cur.expires), 300, 712);
+ g.fillStyle = "#a8b6cf"; g.font = "700 18px Inter, sans-serif"; g.fillText("SAFEINSPECT  •  INSPECT • VERIFY • PROTECT", 300, 752);
+ const blob = await new Promise(r => cv.toBlob(r, "image/png")); await save(cur.no + "-sticker.png", blob);
 });
+$("copy").addEventListener("click", async () => { if (!cur) return; try { await navigator.clipboard.writeText(link(cur.no)); $("mmsg").textContent = t("copied"); } catch { $("mmsg").textContent = link(cur.no); } });
 
-$("copy").addEventListener("click", async () => {
- if (!cur) return;
- try { await navigator.clipboard.writeText(link(cur.no)); $("mmsg").textContent = "Link copied."; } catch { $("mmsg").textContent = link(cur.no); }
-});
-
-/* ---------- verify ---------- */
-const ICON = {
- valid: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 13-15"/></svg>',
- bad: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M16 16l16 16M32 16 16 32"/></svg>',
- none: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M24 14v13M24 33v1"/></svg>'
-};
+/* ======== verify ======== */
+const ICON = {ok:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 13-15"/></svg>', bad:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M16 16l16 16M32 16 16 32"/></svg>', info:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M24 14v13M24 33v1"/></svg>'};
+const vref = no => { let h = 7; for (const ch of no) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return "VR-" + h.toString(36).toUpperCase().padStart(6, "0").slice(-6); };
+let lastQ = "";
 const verify = q => {
- q = String(q || "").trim().toUpperCase();
+ lastQ = q = String(q || "").trim().toUpperCase();
  if (!q) { $("vres").innerHTML = ""; return; }
  const c = certs.find(x => String(x.no).toUpperCase() === q);
- let html;
- if (!c) html = `<div class="result glass enter"><div class="st none">${ICON.none}<div>Not found<small>No certificate with number ${esc(q)}</small></div></div><dl class="kv"><dd style="grid-column:1/-1;font-weight:500">Check the number, or contact us. A certificate that is not listed here was not issued by ${CO}.</dd></dl></div>`;
- else {
-  const s = status(c);
-  const head = s === "valid" ? `Valid certificate<small>Next due ${esc(nice(c.expires))}</small>` : s === "expired" ? `Expired<small>Expired on ${esc(nice(c.expires))}</small>` : `Failed inspection<small>Do not use this equipment</small>`;
-  html = `<div class="result glass enter"><div class="st ${s}">${s === "valid" ? ICON.valid : ICON.bad}<div>${head}</div></div><dl class="kv"><dt>Certificate no.</dt><dd>${esc(c.no)}</dd>${kv(c)}</dl></div>`;
- }
- $("vres").innerHTML = html;
+ if (!c) { $("vres").innerHTML = `<div class="result glass enter"><div class="st none">${ICON.info}<div>${t("vNone")}<small>${t("vNoneS")}: <span dir="ltr">${esc(q)}</span></small></div></div><dl class="kv"><dd style="grid-column:1/-1;font-weight:500">${t("vNoneP")}</dd></dl></div>`; return; }
+ const s = status(c), K = t("kv");
+ const sub = s === "valid" ? `${t("stS").valid} ${esc(nice(c.expires))}` : s === "expired" ? `${t("stS").expired} ${esc(nice(c.expires))}` : t("stS")[s];
+ const rows = [["no", c.no], ["item", itemName(c.item)], ["make", c.make], ["serial", c.serial], ["eqid", c.eqid], ["client", c.client], ["issued", nice(c.issued)], ["expires", nice(c.expires)]].filter(r => r[1]);
+ const now = new Date();
+ $("vres").innerHTML = `<div class="result glass enter"><div class="st ${s}">${s === "valid" ? ICON.ok : (s === "superseded" || s === "suspended") ? ICON.info : ICON.bad}<div>${t("st")[s]}<small>${sub}</small></div></div><dl class="kv">${rows.map(([k, v]) => `<dt>${K[k]}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="vref">${t("vRef")}: <b dir="ltr">${vref(c.no)}</b> · ${t("vAt")} ${esc(nice(ymd(now)))} ${pad(now.getHours())}:${pad(now.getMinutes())}</div></div>`;
 };
 $("vform").addEventListener("submit", e => { e.preventDefault(); verify($("vq").value); });
+$("samples").addEventListener("click", e => { const b = e.target.closest("[data-try]"); if (b) { $("vq").value = b.dataset.try; verify(b.dataset.try); } });
 
-/* ---------- routing ---------- */
-const VIEWS = ["home", "verify", "admin"];
-const movePill = () => {
- const a = document.querySelector("#nav a.on"), p = $("pill");
- if (!a) { p.style.width = "0px"; return; }
- p.style.height = a.offsetHeight + "px"; p.style.width = a.offsetWidth + "px"; p.style.transform = `translate(${a.offsetLeft}px,${a.offsetTop}px)`;
-};
-let shown = null;
+/* ======== whatsapp ======== */
+$("waBtn").addEventListener("click", () => { const p = $("waPop"); p.hidden = !p.hidden; $("waBtn").setAttribute("aria-expanded", String(!p.hidden)); });
+document.addEventListener("click", e => { if (!e.target.closest("#wa")) { $("waPop").hidden = true; $("waBtn").setAttribute("aria-expanded", "false"); } });
+
+/* ======== routing ======== */
+const VIEWS = ["home", "services", "request", "verify", "login", "admin"];
+const movePill = () => { const a = document.querySelector("#nav a.on"), p = $("pill"); if (!a) { p.style.width = "0px"; return; } p.style.height = a.offsetHeight + "px"; p.style.width = a.offsetWidth + "px"; p.style.transform = `translate(${a.offsetLeft}px,${a.offsetTop}px)`; };
+let shown = null, pendingGo = null;
 const route = () => {
  let h = location.hash.slice(1) || "home", cno = null;
  if (h.startsWith("c-")) { cno = h.slice(2); h = "verify"; }
+ if (h === "quote") { rMode = "quote"; h = "request"; } else if (h === "request") rMode = "inspection";
+ const anchor = !VIEWS.includes(h) && $(h) ? h : null;
  const v = VIEWS.includes(h) ? h : "home";
  VIEWS.forEach(x => $("v-" + x).hidden = x !== v);
  if (shown !== v) { const el = $("v-" + v); el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); shown = v; }
- document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + h));
+ const navKey = v === "admin" ? "login" : v === "request" ? "" : anchor || v;
+ document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + navKey));
  movePill();
+ if (v === "request") { if (!$("rDone").hidden) resetReq(); syncReqForm(); markCat(); }
  if (cno) { $("vq").value = cno; verify(cno); }
- if (!VIEWS.includes(h) && $(h)) $(h).scrollIntoView({behavior: still ? "auto" : "smooth"});
+ if (anchor) $(anchor).scrollIntoView({behavior: still ? "auto" : "smooth"});
+ else if (pendingGo && $("cat-" + pendingGo)) $("cat-" + pendingGo).scrollIntoView({behavior: still ? "auto" : "smooth"});
  else if (!cno) scrollTo(0, 0);
+ pendingGo = null;
 };
+document.addEventListener("click", e => {
+ const a = e.target.closest("a[href^='#']"); if (!a) return;
+ if (a.dataset.cat) { rCat = a.dataset.cat; $("how-cat").checked = true; }
+ if (a.dataset.photo) $("how-photo").checked = true;
+ if (a.dataset.go) pendingGo = a.dataset.go;
+ if (a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
+});
 addEventListener("hashchange", route);
 const ro = new ResizeObserver(movePill); ro.observe($("nav"));
 
-/* hero tilt */
+/* ======== motion ======== */
+addEventListener("pointermove", e => { const c = e.target.closest?.(".spot"); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }, {passive: true});
 if (!still && matchMedia("(pointer:fine)").matches) {
  const st = $("stage"), tl = $("tilt"); let raf = 0;
  st.addEventListener("pointermove", e => { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => tl.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`); });
  st.addEventListener("pointerleave", () => tl.style.transform = "");
 }
-
-
-/* ---------- text and motion ---------- */
-const WHY = [
- ["qr", "QR proof on every item", "Each tag and certificate links to a live record, so a fake or edited paper copy is caught in seconds."],
- ["clock", "Same-day digital certificates", "Results go into the system on site, and the PDF is ready to send before the crew leaves."],
- ["folder", "All your records in one place", "Search any serial number or trainee and see the full history, with what is due next."],
- ["shield", "Trained, qualified inspectors", "Inspections are done by qualified inspectors to the standard each item needs."]
-];
-const IW = {
- qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/>',
- clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
- folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/>',
- shield: '<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'
-};
-$("why").innerHTML = WHY.map(([i, t, d]) => `<div class="card glass spot"><div class="ico"><svg viewBox="0 0 24 24">${IW[i]}</svg></div><div><h3>${t}</h3><p>${d}</p></div></div>`).join("");
-
-const FAQ = [
- ["How do I check if a certificate is real?", "Scan the QR code on the tag or certificate with any phone camera, or type the certificate number on the Verify page. You will see at once if it is valid, expired or not issued by us."],
- ["What should I do if the QR shows Expired?", "Stop using the equipment until it is inspected again, and contact us to book a re-inspection. Most items can be re-inspected on site."],
- ["How often must lifting equipment be inspected?", "Usually every 6 or 12 months, depending on the type of equipment and the rules of your site or client. Some sites ask for more frequent checks, so follow the stricter rule."],
- ["Which languages are the training courses in?", "Courses are taught in English, Arabic and Urdu, so every worker understands the safety rules."],
- ["I lost my certificate. Can I get a copy?", "Yes. Tell us the certificate number, serial number or trainee name, and we will send a new copy of the PDF with the same QR code."]
-];
-$("faqs").innerHTML = FAQ.map(([q, a], i) => `<details class="glass"${i ? "" : " open"}><summary>${q}<i aria-hidden="true"></i></summary><div class="ans"><p>${a}</p></div></details>`).join("");
-
-document.querySelectorAll(".track").forEach(t => { const items = t.dataset.m.split("|").map(x => `<span>${x}</span>`).join(""); t.innerHTML = items + items; });
-document.querySelectorAll(".card").forEach(c => c.classList.add("spot"));
-addEventListener("pointermove", e => { const c = e.target.closest?.(".spot"); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }, {passive: true});
-
 if (!still) {
- const ROT = ["mobile cranes,", "forklifts,", "manlifts,", "lifting gear,", "overhead cranes,"]; let ri = 0; const rot = $("rot");
- setInterval(() => { rot.classList.remove("in"); rot.classList.add("out"); setTimeout(() => { ri = (ri + 1) % ROT.length; rot.textContent = ROT[ri]; rot.classList.remove("out"); void rot.offsetWidth; rot.classList.add("in"); }, 350); }, 2600);
- const vq = $("vq"), nums = () => certs.slice(0, 3).map(c => c.no).concat(["Type a certificate number"]);
- let wi = 0, ci = 0, del = false;
+ let ri = 0;
+ setInterval(() => { const rot = $("rot"); if (!rot) return; rot.classList.remove("in"); rot.classList.add("out"); setTimeout(() => { const arr = t("rot"); ri = (ri + 1) % arr.length; rot.textContent = arr[ri]; rot.classList.remove("out"); void rot.offsetWidth; rot.classList.add("in"); }, 350); }, 2600);
+ const vq = $("vq"); let wi = 0, ci = 0, del = false;
  const type = () => {
-  if (document.activeElement === vq || vq.value) { vq.placeholder = "e.g. ANI-EQ-2612-0001"; return setTimeout(type, 800); }
-  const w = nums()[wi % nums().length];
-  ci += del ? -1 : 1; vq.placeholder = w.slice(0, ci) + "▍";
+  if (document.activeElement === vq || vq.value) { vq.placeholder = "SI-EQ-2612-0001"; return setTimeout(type, 800); }
+  const words = certs.map(c => c.no).sort().slice(0, 3); if (!words.length) return setTimeout(type, 1000);
+  const w = words[wi % words.length]; ci += del ? -1 : 1; vq.placeholder = w.slice(0, ci) + "▍";
   if (!del && ci >= w.length) { del = true; return setTimeout(type, 1400); }
   if (del && ci <= 0) { del = false; wi++; }
   setTimeout(type, del ? 35 : 70);
@@ -790,10 +1156,12 @@ if (!still) {
  type();
 }
 
-syncKind(); render(); route();
-addEventListener("claude:export", e => e.detail.setRows("#tbl", certs.map(c => ({"Certificate": c.no, "Client": c.client, "Item / trainee": c.kind === "TR" ? c.trainee + " · " + c.item : c.item, "Expires": c.expires, "Status": LBL[status(c)]}))));
+$("lang").addEventListener("click", () => { L = L === "ar" ? "en" : "ar"; store.set("si-lang", L); renderStatic(); renderAll(); renderReqs(); if (lastQ) verify(lastQ); requestAnimationFrame(movePill); });
+
+renderStatic(); renderAll(); renderReqs(); route();
+addEventListener("claude:export", e => e.detail.setRows("#tbl", certs.map(c => ({"Certificate": c.no, "Client": c.client, "Equipment": c.item, "Expires": c.expires, "Status": T.en.st[status(c)]}))));
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f input,#f select,#vq').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#rf input,#rf textarea,#f input,#f select,#vq').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
